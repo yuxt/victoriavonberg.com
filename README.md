@@ -1,0 +1,23 @@
+# victoriavonberg.com
+
+Personal site for Victoria von Berg — licensed psychotherapist, Fifth Avenue, New York.
+Plain HTML/CSS, hosted on GitHub Pages.
+
+## Edit
+Copy and shared header/footer live in `build.py`. After editing, regenerate the pages:
+
+    python3 build.py .
+
+Styles are in `style.css`; photos in `assets/`.
+
+## Status: preview
+The site is currently served at the github.io URL and is hidden from search engines
+(`noindex` meta + `robots.txt`). To go live on victoriavonberg.com:
+
+1. In `build.py` set `ROBOTS = ""`, run `python3 build.py .`, delete `robots.txt`.
+2. Add a `CNAME` file containing `victoriavonberg.com`.
+3. Cloudflare DNS: `CNAME @ -> yuxt.github.io` and `CNAME www -> yuxt.github.io`
+   (DNS only / grey cloud until GitHub issues the certificate).
+4. Repo Settings → Pages → custom domain `victoriavonberg.com`, tick Enforce HTTPS.
+
+The contact form opens the visitor's email app addressed to care@victoriavonberg.com.

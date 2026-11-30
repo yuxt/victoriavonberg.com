@@ -63,6 +63,7 @@ def page(file, title, desc, body):
     <p class="fh">Care</p>
     <a href="services.html#assessment">Initial consultation</a>
     <a href="services.html#therapy">Individual psychotherapy</a>
+    <a href="services.html#integrative">Holistic integrative therapy</a>
     <a href="services.html#evaluation">Comprehensive evaluation</a>
     <a href="services.html#telehealth">Telehealth therapy</a>
   </div>
@@ -100,7 +101,7 @@ SERVICES = [
      ["A careful review of your history, symptoms and goals",
       "Screening for anxiety, depression, attention and mood concerns",
       "A clear, written plan of care you can take with you",
-      "Referrals and coordination with other providers, as needed"],
+      "Referrals for medication management and other care, as needed"],
      "Anyone starting care, returning to therapy, or unsure what kind of help they need."),
     ("therapy", "Individual psychotherapy",
      "Ongoing, one-to-one therapy with the same clinician, so your care builds on itself from week to week.",
@@ -109,6 +110,13 @@ SERVICES = [
       "Room to work through relationships, loss and life transitions",
       "Regular check-ins on progress toward your goals"],
      "Adults who want consistent, thoughtful support and a clinician who knows their story."),
+    ("integrative", "Holistic integrative therapy",
+     "Psychotherapy that looks at the whole person: mind, body and the way you live.",
+     ["Lifestyle foundations: sleep, nutrition, movement and stress",
+      "Evidence-informed guidance on supplements and herbs, coordinated with your physician",
+      "Mind-body practices that support mood and resilience",
+      "Combined with talk therapy and, when needed, medication management referrals"],
+     "Adults who want a whole-person approach, on its own or alongside conventional care."),
     ("evaluation", "Comprehensive mental health evaluation",
      "An in-depth assessment for people who want clarity: about a diagnosis, a long-standing difficulty, or next steps.",
      ["Integrated biopsychosocial assessment",
@@ -149,7 +157,7 @@ home = f"""
   <div class="copy">
     <p class="kicker">Mental health care on Fifth Avenue, New York</p>
     <h1>Primary care for your mental health.</h1>
-    <p class="lede">Victoria von Berg is a licensed psychotherapist trained at Columbia University, and the founder of a boutique mental health practice in Manhattan. One clinician who knows your story, for assessment, ongoing therapy and everything in between.</p>
+    <p class="lede">Victoria von Berg is a licensed psychotherapist trained at Columbia University in New York City, and the founder of a boutique mental health practice in Manhattan. One clinician who knows your story, for assessment, ongoing therapy and everything in between.</p>
     <p class="actions"><a class="btn" href="contact.html">Request an appointment</a><a class="link" href="about.html">Meet Victoria</a></p>
   </div>
   <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Victoria von Berg, licensed psychotherapist" width="1000" height="1500"></figure>
@@ -166,28 +174,28 @@ home = f"""
 <div class="wrap pillars">
   <div><h3>Understand</h3><p>A comprehensive first assessment of your history, what is happening now, and what you want for yourself.</p></div>
   <div><h3>Treat</h3><p>Psychotherapy tailored to you, in person on Fifth Avenue or by secure video across New York.</p></div>
-  <div><h3>Coordinate</h3><p>With your consent, we work alongside your primary care physician, psychiatrist and other providers.</p></div>
+  <div><h3>Coordinate</h3><p>When medication may help, we refer you to trusted psychiatric providers for medication management, and with your consent work alongside them and your physician.</p></div>
 </div></section>
 
 <section class="band tint"><div class="wrap meet">
   <div>
     <h2>Meet Victoria von Berg</h2>
     <p class="role">Founder &amp; CEO · Licensed Psychotherapist</p>
-    <p>Victoria trained in advanced clinical practice at Columbia University School of Social Work and is licensed in New York State. Her work centers on comprehensive mental health evaluation and individual psychotherapy for adults, with particular attention to professionals, women at a crossroads, and people who have felt unheard elsewhere.</p>
+    <p>Victoria trained in advanced clinical practice at Columbia University School of Social Work in New York City, completed post-master's training in integrative mental health at Harvard University, and is licensed in New York State. Her work centers on comprehensive mental health evaluation, individual psychotherapy and holistic integrative therapy for adults, with particular attention to professionals, women at a crossroads, and people who have felt unheard elsewhere.</p>
     <p>She founded her practice on a simple idea: care for the mind should be as thorough, personal and respectful as the best of medicine.</p>
     <p><a class="btn ghost" href="about.html">Read Victoria's story</a></p>
   </div>
   <ul class="creds">
-    <li><span>Education</span>Columbia University School of Social Work, Master of Social Work, Advanced Clinical Practice</li>
+    <li><span>Education</span>Columbia University School of Social Work, New York City: Master of Social Work, Advanced Clinical Practice</li>
+    <li><span>Integrative training</span>Harvard University: post-master's training in integrative mental health</li>
     <li><span>License</span>Licensed psychotherapist, New York State</li>
-    <li><span>Practice</span>Founder of a New York practice for comprehensive mental health evaluation</li>
-    <li><span>Languages</span>Sessions in English and Russian</li>
+        <li><span>Languages</span>Sessions in English and Russian</li>
   </ul>
 </div></section>
 
 <section class="band"><div class="wrap">
   <div class="head"><h2>Ways we can work together</h2><a class="link" href="services.html">All services</a></div>
-  <div class="cards">{''.join(card(s) for s in SERVICES)}</div>
+  <div class="cards">{''.join(card(s) for s in SERVICES[:4])}</div>
 </div></section>
 
 <section class="band tint"><div class="wrap two">
@@ -222,7 +230,7 @@ home = f"""
 {cta()}
 """
 page("index.html", "Victoria von Berg · Mental Health Care in New York",
-     "Licensed psychotherapist trained at Columbia University, on Fifth Avenue in Manhattan. Assessment, individual psychotherapy and telehealth across New York State.",
+     "Licensed psychotherapist trained at Columbia University in New York City. Assessment, psychotherapy, holistic integrative therapy and medication management referrals on Fifth Avenue and by telehealth.",
      home)
 
 # ---------------- ABOUT ----------------
@@ -232,18 +240,19 @@ about = f"""
     <p class="kicker">About</p>
     <h1>Victoria von Berg</h1>
     <p class="role big">Founder &amp; CEO · Licensed Psychotherapist</p>
-    <p class="lede">Victoria is a licensed psychotherapist trained at Columbia University, and the founder of a boutique mental health practice on Fifth Avenue. She sees adults in person in Manhattan and by telehealth across New York State.</p>
+    <p class="lede">Victoria is a licensed psychotherapist trained at Columbia University in New York City, and the founder of a boutique mental health practice on Fifth Avenue. She sees adults in person in Manhattan and by telehealth across New York State.</p>
   </div>
   <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Portrait of Victoria von Berg" width="1000" height="1500"></figure>
 </div></section>
 
 <section class="band"><div class="wrap prose">
   <h2>Training &amp; credentials</h2>
-  <p>Victoria earned her Master of Social Work in Advanced Clinical Practice at Columbia University School of Social Work in New York, where her training focused on clinical assessment and psychotherapy with adults. She is licensed to practice in New York State.</p>
+  <p>Victoria earned her Master of Social Work in Advanced Clinical Practice at Columbia University School of Social Work in New York City, where her training focused on clinical assessment and psychotherapy with adults. She went on to complete post-master's training in integrative mental health at Harvard University. She is licensed to practice in New York State.</p>
 
   <h2>Philosophy of care</h2>
   <p>Victoria approaches mental health the way a good primary care physician approaches the body: by getting to know the whole person, over time. She begins with a careful assessment, because the right help depends on an accurate understanding of what is going on.</p>
   <p>From there, care is collaborative. You set the goals; she brings clinical structure, honest feedback and evidence-based tools. Each stage ends with clarity about what comes next. And when other professionals are part of your care, she coordinates with them, with your permission, so you don't have to carry your story from office to office.</p>
+  <p>Her approach is holistic and integrative. Alongside psychotherapy, she looks at the foundations that shape mood and resilience, including sleep, nutrition, movement and stress, and can discuss the role of supplements and herbs, always coordinated with your physician. When medication may help, she refers to trusted psychiatric providers for medication management.</p>
   <p>The practice is intentionally small. Privacy, punctuality and a calm, unhurried room are part of the treatment.</p>
 
   <h2>Areas of focus</h2>
@@ -254,7 +263,8 @@ about = f"""
 
   <h2>Education</h2>
   <ul class="plain">
-    <li><strong>Columbia University School of Social Work</strong>, Master of Social Work, Advanced Clinical Practice</li>
+    <li><strong>Columbia University School of Social Work</strong>, New York City: Master of Social Work, Advanced Clinical Practice</li>
+    <li><strong>Harvard University</strong>: post-master's training in integrative mental health</li>
   </ul>
 
   <h2>Languages</h2>
@@ -263,7 +273,7 @@ about = f"""
 {cta("Schedule a consultation", f"Call {PHONE} or send a short inquiry. Victoria sees clients in person on Fifth Avenue and by telehealth across New York State.")}
 """
 page("about.html", "About Victoria von Berg · Licensed Psychotherapist, NYC",
-     "Victoria von Berg, founder and CEO, licensed psychotherapist trained at Columbia University, practicing in Manhattan.", about)
+     "Victoria von Berg, founder and CEO, licensed psychotherapist trained at Columbia University in New York City, with post-master's integrative mental health training from Harvard University.", about)
 
 # ---------------- SERVICES ----------------
 blocks = ""
@@ -291,7 +301,8 @@ services = f"""
   <h2>What to expect at your first visit</h2>
   <p>Your consultation lasts about 60 minutes. Victoria will ask about what brings you in, your history, your health and the people in your life, and what you'd like to be different. You are welcome to bring notes, prior records or questions.</p>
   <p>By the end, you will have a clear recommendation for next steps. There is no obligation to continue.</p>
-  <p class="note">Psychotherapists do not prescribe medication. When medication may help, we refer to and coordinate with trusted psychiatrists and your primary care physician.</p>
+  <p class="note">Guidance on supplements, herbs and lifestyle is part of an integrative psychotherapy approach and is coordinated with your physician. It does not replace medical care.</p>
+  <p class="note">Psychotherapists do not prescribe medication. When medication may help, Victoria offers referrals to trusted psychiatric providers for medication management and coordinates with them and your primary care physician.</p>
 </div></section>
 {cta()}
 """
@@ -304,7 +315,7 @@ FAQ = [
     ("What if you're out of network?", "Many plans reimburse part of the cost of out-of-network therapy. We provide a monthly superbill you can submit for reimbursement."),
     ("Can I use my FSA or HSA?", "Yes. Psychotherapy is generally an eligible expense, and FSA and HSA cards are accepted."),
     ("Do you offer telehealth?", "Yes, by secure video for clients located in New York State at the time of the session."),
-    ("Do you prescribe medication?", "No. Psychotherapists do not prescribe. When medication may help, we coordinate with psychiatrists and your primary care physician."),
+    ("Do you prescribe medication?", "No. Psychotherapists do not prescribe, but Victoria offers referrals to trusted psychiatric providers for medication management and coordinates your care with them and your physician."),
     ("Who do you see?", "Adults 18 and older, individually."),
     ("What if I'm in crisis?", "This practice does not provide emergency services. If you are in crisis, call or text 988, call 911, or go to the nearest emergency room."),
 ]

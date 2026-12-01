@@ -181,13 +181,12 @@ home = f"""
   <div>
     <h2>Meet Victoria von Berg</h2>
     <p class="role">Founder &amp; CEO · Licensed Psychotherapist</p>
-    <p>Victoria trained in advanced clinical practice at Columbia University School of Social Work in New York City, completed post-master's training in integrative mental health at Harvard University, and is licensed in New York State. Her work centers on comprehensive mental health evaluation, individual psychotherapy and holistic integrative therapy for adults, with particular attention to professionals, women at a crossroads, and people who have felt unheard elsewhere.</p>
+    <p>Victoria trained in advanced clinical practice at Columbia University School of Social Work in New York City and is licensed in New York State. Her work centers on comprehensive mental health evaluation, individual psychotherapy and holistic integrative therapy for adults, with particular attention to professionals, women at a crossroads, and people who have felt unheard elsewhere.</p>
     <p>She founded her practice on a simple idea: care for the mind should be as thorough, personal and respectful as the best of medicine.</p>
     <p><a class="btn ghost" href="about.html">Read Victoria's story</a></p>
   </div>
   <ul class="creds">
     <li><span>Education</span>Columbia University School of Social Work, New York City: Master of Social Work, Advanced Clinical Practice</li>
-    <li><span>Integrative training</span>Harvard University: post-master's training in integrative mental health</li>
     <li><span>License</span>Licensed psychotherapist, New York State</li>
         <li><span>Languages</span>Sessions in English and Russian</li>
   </ul>
@@ -247,7 +246,7 @@ about = f"""
 
 <section class="band"><div class="wrap prose">
   <h2>Training &amp; credentials</h2>
-  <p>Victoria earned her Master of Social Work in Advanced Clinical Practice at Columbia University School of Social Work in New York City, where her training focused on clinical assessment and psychotherapy with adults. She went on to complete post-master's training in integrative mental health at Harvard University. She is licensed to practice in New York State.</p>
+  <p>Victoria earned her Master of Social Work in Advanced Clinical Practice at Columbia University School of Social Work in New York City, where her training focused on clinical assessment and psychotherapy with adults. She is licensed to practice in New York State.</p>
 
   <h2>Philosophy of care</h2>
   <p>Victoria approaches mental health the way a good primary care physician approaches the body: by getting to know the whole person, over time. She begins with a careful assessment, because the right help depends on an accurate understanding of what is going on.</p>
@@ -264,7 +263,6 @@ about = f"""
   <h2>Education</h2>
   <ul class="plain">
     <li><strong>Columbia University School of Social Work</strong>, New York City: Master of Social Work, Advanced Clinical Practice</li>
-    <li><strong>Harvard University</strong>: post-master's training in integrative mental health</li>
   </ul>
 
   <h2>Languages</h2>
@@ -273,7 +271,7 @@ about = f"""
 {cta("Schedule a consultation", f"Call {PHONE} or send a short inquiry. Victoria sees clients in person on Fifth Avenue and by telehealth across New York State.")}
 """
 page("about.html", "About Victoria von Berg · Licensed Psychotherapist, NYC",
-     "Victoria von Berg, founder and CEO, licensed psychotherapist trained at Columbia University in New York City, with post-master's integrative mental health training from Harvard University.", about)
+     "Victoria von Berg, founder and CEO, licensed psychotherapist trained at Columbia University in New York City.", about)
 
 # ---------------- SERVICES ----------------
 blocks = ""

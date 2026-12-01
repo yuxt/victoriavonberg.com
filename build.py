@@ -64,7 +64,7 @@ def page(file, title, desc, body):
     <a href="services.html#assessment">Initial consultation</a>
     <a href="services.html#therapy">Individual psychotherapy</a>
     <a href="services.html#integrative">Holistic integrative therapy</a>
-    <a href="services.html#evaluation">Comprehensive evaluation</a>
+    <a href="services.html#evaluation">Evaluations &amp; diagnosis</a>
     <a href="services.html#telehealth">Telehealth therapy</a>
   </div>
   <div>
@@ -103,6 +103,15 @@ SERVICES = [
       "A clear, written plan of care you can take with you",
       "Referrals for medication management and other care, as needed"],
      "Anyone starting care, returning to therapy, or unsure what kind of help they need."),
+    ("evaluation", "Comprehensive evaluations &amp; diagnosis",
+     "In-depth clinical evaluations with an emphasis on comprehensive, accurate diagnosis, because the right care starts with the right understanding.",
+     ["Comprehensive diagnostic assessment and second opinions",
+      "ADHD and adult autism evaluations",
+      "Clinical emotional support animal (ESA) evaluations",
+      "Mental health leave of absence (MHLA) and disability leave evaluations",
+      "Documentation for work or school accommodations, when clinically appropriate",
+      "Written summary with diagnosis, recommendations and referrals"],
+     "Adults who need a clear diagnosis, a second opinion, or clinical documentation for work, school, leave or housing."),
     ("therapy", "Individual psychotherapy",
      "Ongoing, one-to-one therapy with the same clinician, so your care builds on itself from week to week.",
      ["Weekly or biweekly sessions, in person or by video",
@@ -117,13 +126,6 @@ SERVICES = [
       "Mind-body practices that support mood and resilience",
       "Combined with talk therapy and, when needed, medication management referrals"],
      "Adults who want a whole-person approach, on its own or alongside conventional care."),
-    ("evaluation", "Comprehensive mental health evaluation",
-     "An in-depth assessment for people who want clarity: about a diagnosis, a long-standing difficulty, or next steps.",
-     ["Integrated biopsychosocial assessment",
-      "A second-opinion perspective on an existing diagnosis",
-      "Written summary with recommendations and referrals",
-      "Documentation for work or school accommodations, when clinically appropriate"],
-     "Adults seeking a clearer picture, a second opinion, or accommodation documentation."),
     ("telehealth", "Telehealth therapy",
      "The same continuity of care, by secure video, wherever you are in New York State.",
      ["Secure, private video sessions",
@@ -135,7 +137,7 @@ SERVICES = [
 
 CONCERNS = ["Anxiety and worry", "Depression and low mood", "Stress and burnout",
             "Relationship difficulties", "Life transitions", "Grief and loss",
-            "Self-esteem and confidence", "Adult attention and focus concerns",
+            "Self-esteem and confidence", "Questions about adult ADHD or autism",
             "Work and performance pressure", "Life between countries and cultures"]
 
 
@@ -229,7 +231,7 @@ home = f"""
 {cta()}
 """
 page("index.html", "Victoria von Berg · Mental Health Care in New York",
-     "Licensed psychotherapist trained at Columbia University in New York City. Assessment, psychotherapy, holistic integrative therapy and medication management referrals on Fifth Avenue and by telehealth.",
+     "Licensed psychotherapist trained at Columbia University in New York City. Comprehensive diagnostic evaluations, including ADHD, adult autism, ESA and leave evaluations; psychotherapy; holistic integrative therapy.",
      home)
 
 # ---------------- ABOUT ----------------
@@ -305,7 +307,7 @@ services = f"""
 {cta()}
 """
 page("services.html", "Services · Victoria von Berg Mental Health Care",
-     "Initial consultation, individual psychotherapy, comprehensive mental health evaluation and telehealth therapy in New York.", services)
+     "Initial consultation, psychotherapy, holistic integrative therapy, and comprehensive evaluations including ADHD, adult autism, ESA, MHLA and disability leave, in New York.", services)
 
 # ---------------- INSURANCE ----------------
 FAQ = [
@@ -313,6 +315,7 @@ FAQ = [
     ("What if you're out of network?", "Many plans reimburse part of the cost of out-of-network therapy. We provide a monthly superbill you can submit for reimbursement."),
     ("Can I use my FSA or HSA?", "Yes. Psychotherapy is generally an eligible expense, and FSA and HSA cards are accepted."),
     ("Do you offer telehealth?", "Yes, by secure video for clients located in New York State at the time of the session."),
+    ("Do you provide ESA letters or leave documentation?", "Documentation is provided only after a clinical evaluation, and only when it is clinically appropriate. The evaluation comes first; a letter is never guaranteed."),
     ("Do you prescribe medication?", "No. Psychotherapists do not prescribe, but Victoria offers referrals to trusted psychiatric providers for medication management and coordinates your care with them and your physician."),
     ("Who do you see?", "Adults 18 and older, individually."),
     ("What if I'm in crisis?", "This practice does not provide emergency services. If you are in crisis, call or text 988, call 911, or go to the nearest emergency room."),

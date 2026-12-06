@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static site builder for victoriavonberg.com — shared header/footer, five pages."""
+"""Static site builder for victoriavonberg.com — shared header/footer, six pages."""
 import pathlib, sys
 
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "out")
@@ -11,13 +11,15 @@ TEL = "+19175363710"
 EMAIL = "care@victoriavonberg.com"
 ADDR1 = "276 Fifth Avenue, Suite 604"
 ADDR2 = "New York, NY 10001"
+# Opens the visitor's texting app with the request already written.
+SMS = f"sms:{TEL}?&amp;body=Hi%2C%20please%20send%20me%20an%20Ivy%20Pay%20link.%20My%20name%20is%20"
 MAPS = "https://www.google.com/maps/search/?api=1&query=276+5th+Ave+New+York+NY+10001"
 
 # Preview phase: keep out of search engines. Set ROBOTS = "" when going live on victoriavonberg.com.
 ROBOTS = '<meta name="robots" content="noindex, nofollow">'
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
-       ("insurance.html", "Insurance & fees"), ("contact.html", "Contact")]
+       ("insurance.html", "Insurance & fees"), ("pay.html", "Pay"), ("contact.html", "Contact")]
 
 
 def page(file, title, desc, body):
@@ -71,6 +73,7 @@ def page(file, title, desc, body):
     <p class="fh">Practice</p>
     <a href="about.html">About Victoria</a>
     <a href="insurance.html">Insurance &amp; fees</a>
+    <a href="pay.html">Make a payment</a>
     <a href="insurance.html#faq">FAQ</a>
     <a href="contact.html">New client inquiry</a>
   </div>
@@ -218,7 +221,9 @@ home = f"""
   <div>
     <h2>Insurance &amp; payment</h2>
     <p>We work with insurance and accept FSA and HSA cards. For out-of-network plans we provide superbills for reimbursement, and we are glad to help you check your benefits before your first visit.</p>
-    <p><a class="link" href="insurance.html">Insurance &amp; fees</a></p>
+    <h3>Pay securely with Ivy Pay</h3>
+    <p>Save your credit, debit, FSA or HSA card once with Ivy Pay, a HIPAA-secure payment app made for therapists. Ivy will text you an invitation to get set up.</p>
+    <p class="actions"><a class="btn" href="pay.html">Make a payment</a><a class="link" href="insurance.html">Insurance &amp; fees</a></p>
   </div>
   <div class="visit">
     <img class="office" src="assets/office.jpg" alt="Victoria von Berg in her Fifth Avenue office" width="1400" height="933">
@@ -314,6 +319,7 @@ FAQ = [
     ("Do you take my insurance?", "Please send us the name of your plan when you reach out. We'll confirm whether we are in network, or explain your out-of-network options, before your first visit."),
     ("What if you're out of network?", "Many plans reimburse part of the cost of out-of-network therapy. We provide a monthly superbill you can submit for reimbursement."),
     ("Can I use my FSA or HSA?", "Yes. Psychotherapy is generally an eligible expense, and FSA and HSA cards are accepted."),
+    ("How do I pay?", "Through Ivy Pay. Ask for your link on our <a href='pay.html'>payment page</a>, and you'll get a text message inviting you to add a card on Ivy's secure page. The text comes from Ivy's own number, and you only need to add your card once. If you'd rather not receive texts, let us know."),
     ("Do you offer telehealth?", "Yes, by secure video for clients located in New York State at the time of the session."),
     ("Do you provide ESA letters or leave documentation?", "Documentation is provided only after a clinical evaluation, and only when it is clinically appropriate. The evaluation comes first; a letter is never guaranteed."),
     ("Do you prescribe medication?", "No. Psychotherapists do not prescribe, but Victoria offers referrals to trusted psychiatric providers for medication management and coordinates your care with them and your physician."),
@@ -332,6 +338,7 @@ insurance = f"""
   <div><h2>Out of network</h2><p>If we are out of network for your plan, we provide superbills you can submit for partial reimbursement.</p></div>
   <div><h2>FSA &amp; HSA</h2><p>FSA and HSA cards are accepted for psychotherapy services.</p></div>
   <div><h2>Self-pay</h2><p>Self-pay fees are shared when you inquire. You have the right to a Good Faith Estimate of expected charges before care begins.</p></div>
+  <div><h2>Paying with Ivy Pay</h2><p>We use Ivy Pay, a HIPAA-secure payment app made for therapists. Save a credit, debit, FSA or HSA card once, and your payments are charged to it. <a href="pay.html">Make a payment</a></p></div>
   <div><h2>Cancellations</h2><p>Please give at least 24 hours' notice to cancel or reschedule, so the time can be offered to someone else.</p></div>
 </div></section>
 <section class="band tint" id="faq"><div class="wrap narrow">
@@ -342,6 +349,32 @@ insurance = f"""
 """
 page("insurance.html", "Insurance & Fees · Victoria von Berg Mental Health Care",
      "Insurance, out-of-network superbills, FSA and HSA, and frequently asked questions.", insurance)
+
+# ---------------- PAY ----------------
+pay = f"""
+<section class="band intro"><div class="wrap narrow">
+  <p class="kicker">Payments</p>
+  <h1>Make a payment</h1>
+  <p class="lede">We take payments through Ivy Pay, a HIPAA-secure app made for therapists. Text us for your link, and you can pay from your phone.</p>
+  <p class="actions"><a class="btn" href="{SMS}">Text us for a payment link</a></p>
+  <p>Not on your phone? Text or call <a href="tel:{TEL}">{PHONE}</a> and ask for an Ivy Pay link.</p>
+</div></section>
+<section class="band"><div class="wrap steps three">
+  <h2>How it works</h2>
+  <ol>
+    <li><h3>Ask for your link</h3><p>Tap the button, add your name and press send.</p></li>
+    <li><h3>Open the text from Ivy</h3><p>It comes from Ivy's own number, not ours, and mentions Ivy.</p></li>
+    <li><h3>Add your card</h3><p>Use a credit, debit, FSA or HSA card. You only need to do this once.</p></li>
+  </ol>
+</div></section>
+<section class="band tint"><div class="wrap narrow">
+  <h2>Already paid with Ivy?</h2>
+  <p>Your card is on file, so there is nothing more to do. To change your card, open the link in your Ivy invitation text again.</p>
+  <p class="note">For your privacy, please don't text us card numbers or health details.</p>
+</div></section>
+"""
+page("pay.html", "Make a Payment · Victoria von Berg Mental Health Care",
+     "Pay by credit, debit, FSA or HSA card with Ivy Pay.", pay)
 
 # ---------------- CONTACT ----------------
 contact = f"""

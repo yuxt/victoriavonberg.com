@@ -54,7 +54,7 @@ nav{display:flex;align-items:center;gap:26px}
 nav a:not(.btn){text-decoration:none;font-size:15px;font-weight:600;padding:6px 0;border-bottom:1px solid transparent}
 nav a:not(.btn):hover,nav a[aria-current]{border-color:var(--brick);color:var(--green)}
 .menu{display:none;min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);font:600 15px Mulish,sans-serif;color:var(--green);cursor:pointer}
-@media(max-width:980px){
+@media(max-width:1080px){
   .menu{display:block}
   nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,18px) 22px;border-bottom:1px solid var(--line)}
   nav.open{display:flex}
@@ -100,6 +100,7 @@ nav a:not(.btn):hover,nav a[aria-current]{border-color:var(--brick);color:var(--
 .chips li{background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:40px;font-size:15.5px}
 .tint .chips li{background:#fff}
 .steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps.three ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 .steps li{border-top:1px solid var(--green);padding-top:20px}
 .steps h3{font-size:20px}
 .steps p{color:var(--muted);font-size:16px;margin:0}
@@ -167,3 +168,4 @@ footer .legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(246,243
   .topbar span{display:none}
   .brand .name{font-size:23px}
 }
+@media(max-width:900px){.steps.three ol{grid-template-columns:1fr}}

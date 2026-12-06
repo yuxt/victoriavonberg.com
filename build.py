@@ -33,9 +33,9 @@ NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Servi
        ("insurance.html", "Insurance & fees"), ("pay.html", "Pay"), ("contact.html", "Contact")]
 
 # One page per service: service id -> file name
-SVC_PAGE = {"assessment": "initial-consultation.html", "evaluation": "evaluations.html",
-            "therapy": "psychotherapy.html", "integrative": "integrative-therapy.html",
-            "telehealth": "telehealth.html"}
+SVC_PAGE = {"assessment": "services/initial-consultation.html", "evaluation": "services/evaluations.html",
+            "therapy": "services/psychotherapy.html", "integrative": "services/integrative-therapy.html",
+            "telehealth": "services/telehealth.html"}
 
 
 def page(file, title, desc, body):
@@ -83,11 +83,11 @@ def page(file, title, desc, body):
   </div>
   <div>
     <p class="fh">Care</p>
-    <a href="initial-consultation.html">Initial consultation</a>
-    <a href="psychotherapy.html">Individual psychotherapy</a>
-    <a href="integrative-therapy.html">Holistic integrative therapy</a>
-    <a href="evaluations.html">Evaluations &amp; diagnosis</a>
-    <a href="telehealth.html">Telehealth therapy</a>
+    <a href="services/initial-consultation.html">Initial consultation</a>
+    <a href="services/psychotherapy.html">Individual psychotherapy</a>
+    <a href="services/integrative-therapy.html">Holistic integrative therapy</a>
+    <a href="services/evaluations.html">Evaluations &amp; diagnosis</a>
+    <a href="services/telehealth.html">Telehealth therapy</a>
   </div>
   <div>
     <p class="fh">Practice</p>
@@ -108,8 +108,15 @@ def page(file, title, desc, body):
 <script src="main.js"></script>
 </body>
 </html>"""
-    if CLEAN:
-        html = re.sub(r"""(href=)(["'])([\w-]+\.html)""", lambda m: m[1] + m[2] + url(m[3]), html)
+    up = "../" * file.count("/")
+
+    def local(m):  # page and file links are written relative to the site root; make them work from any folder
+        attr, path = m[1], m[2]
+        if not CLEAN:
+            return attr + up + path
+        return attr + (url(path) if path.endswith(".html") else "/" + path)
+    html = re.sub(r"""((?:href|src)=["'])((?:[\w-]+/)*[\w-]+\.(?:html|css|js|jpg))(?=["'#])""", local, html)
+    (OUT / file).parent.mkdir(parents=True, exist_ok=True)
     (OUT / file).write_text(html)
 
 
@@ -336,6 +343,9 @@ services = f"""
 """
 page("services.html", "Services · Victoria von Berg Mental Health Care",
      "Initial consultation, psychotherapy, holistic integrative therapy, and comprehensive evaluations including ADHD, adult autism, ESA, MHLA and disability leave, in New York.", services)
+if CLEAN:  # so /services/ (with a slash) also opens, now that there is a services/ folder
+    (OUT / "services").mkdir(exist_ok=True)
+    (OUT / "services" / "index.html").write_text((OUT / "services.html").read_text())
 
 # ---------------- ONE PAGE PER SERVICE ----------------
 # detail = (section heading, intro, [(anchor, heading, text), ...])
@@ -357,7 +367,7 @@ DETAIL = {
         faq=[
             ("Do I need to know what kind of help I want?", "No. Helping you work that out is what the first visit is for."),
             ("Can my first visit be by video?", "Yes, as long as you are in New York State at the time of the visit."),
-            ("Will I get a diagnosis at the first visit?", "It depends on what brings you in. If the question needs a closer look, Victoria may recommend a <a href='evaluations.html'>comprehensive evaluation</a>."),
+            ("Will I get a diagnosis at the first visit?", "It depends on what brings you in. If the question needs a closer look, Victoria may recommend a <a href='services/evaluations.html'>comprehensive evaluation</a>."),
         ]),
     "evaluation": dict(
         title="Comprehensive Evaluations &amp; Diagnosis",
@@ -372,7 +382,7 @@ DETAIL = {
             ("accommodations", "Work and school accommodations", "Documentation of how a condition affects you, and which adjustments may help, when clinically appropriate."),
         ]),
         steps=("How it works", [
-            ("Consultation", "Every new client begins with a <a href='initial-consultation.html'>first visit</a>, where we agree on the question you need answered."),
+            ("Consultation", "Every new client begins with a <a href='services/initial-consultation.html'>first visit</a>, where we agree on the question you need answered."),
             ("Evaluation", "An in-depth clinical evaluation focused on that question. Prior records are helpful if you have them."),
             ("Written summary", "Your diagnosis, if there is one, with recommendations and referrals."),
         ]),
@@ -392,14 +402,14 @@ DETAIL = {
             ("", "Confidence and work", "Self-esteem, performance pressure, and the gap between how things look and how they feel."),
         ]),
         steps=("How it works", [
-            ("Start with a consultation", "A 60-minute <a href='initial-consultation.html'>first visit</a> to understand what you need."),
+            ("Start with a consultation", "A 60-minute <a href='services/initial-consultation.html'>first visit</a> to understand what you need."),
             ("Meet regularly", "Weekly or biweekly sessions with Victoria, in person or by video."),
             ("Check in on progress", "We review your goals together along the way and adjust the plan when something isn't working."),
         ]),
         faq=[
             ("How long does therapy take?", "There is no set length. You and Victoria review your progress and decide together."),
             ("Will I see the same person each time?", "Yes. You see Victoria at every session."),
-            ("Can I switch between office and video?", "Yes. Many people combine the two. See <a href='telehealth.html'>telehealth therapy</a>."),
+            ("Can I switch between office and video?", "Yes. Many people combine the two. See <a href='services/telehealth.html'>telehealth therapy</a>."),
             ("What if medication might help?", "Victoria refers you to trusted psychiatric providers and, with your consent, works alongside them and your physician."),
         ]),
     "integrative": dict(
@@ -412,7 +422,7 @@ DETAIL = {
             ("", "Supplements and herbs", "Evidence-informed guidance, always coordinated with your physician, because some interact with medications."),
         ]),
         steps=("How it works", [
-            ("Start with a consultation", "A 60-minute <a href='initial-consultation.html'>first visit</a> that covers your health and daily life as well as your mood."),
+            ("Start with a consultation", "A 60-minute <a href='services/initial-consultation.html'>first visit</a> that covers your health and daily life as well as your mood."),
             ("Choose a few changes", "You and Victoria pick what matters most, so it stays manageable."),
             ("Build on what works", "We keep what helps, drop what doesn't, and continue alongside talk therapy."),
         ]),

@@ -1,4 +1,7 @@
 {
+// Old links such as /services.html still open; show the clean address instead.
+if(/(^|\.)victoriavonberg\.com$/.test(location.hostname)&&/\.html$/.test(location.pathname))
+  history.replaceState(null,'',location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')+location.search+location.hash);
 const b=document.querySelector('.menu'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 const f=document.getElementById('inquiry');

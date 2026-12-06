@@ -10,6 +10,9 @@ Copy and shared header/footer live in `build.py`. After editing, regenerate the 
 
 Styles are in `style.css`; photos in `assets/`.
 
+Page addresses have no `.html`: `services.html` is served at `/services` (GitHub Pages does this).
+To browse a copy on a plain file server, build it with `python3 build.py out --html-links`.
+
 ## Status: preview
 The site is currently served at the github.io URL and is hidden from search engines
 (`noindex` meta + `robots.txt`). To go live on victoriavonberg.com:

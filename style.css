@@ -169,3 +169,15 @@ footer .legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(246,243
   .brand .name{font-size:23px}
 }
 @media(max-width:900px){.steps.three ol{grid-template-columns:1fr}}
+
+/* service pages */
+.svc h2 a{text-decoration:none}
+.svc h2 a:hover{color:var(--brick)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:36px}
+.items>div{border-top:1px solid var(--green);padding-top:18px}
+.items p{color:var(--muted);margin:0}
+.note.after{margin:40px 0 0;max-width:46em}
+.chips.links li{padding:0}
+.chips.links a{display:block;padding:10px 18px;text-decoration:none;font-weight:600;border-radius:40px}
+.chips.links a:hover{color:var(--brick)}
+@media(max-width:700px){.items{grid-template-columns:1fr}}

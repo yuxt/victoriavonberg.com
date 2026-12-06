@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
-"""Static site builder for victoriavonberg.com — shared header/footer, six pages."""
-import pathlib, sys
+"""Static site builder for victoriavonberg.com — shared header/footer, main pages plus one page per service."""
+import pathlib, re, sys
 
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "out")
 OUT.mkdir(parents=True, exist_ok=True)
+
+# Clean addresses: files are still written as services.html, but every link points to /services,
+# which GitHub Pages serves from that file. Pass --html-links to keep .html links, for viewing a copy
+# on a server that can't do this.
+CLEAN = "--html-links" not in sys.argv
+
+
+def url(file):
+    """Public path of a page: services.html -> /services, index.html -> /"""
+    return "/" if file == "index.html" else "/" + file.removesuffix(".html")
+
 
 SITE = "Victoria von Berg"
 PHONE = "(917) 536-3710"
@@ -21,10 +32,18 @@ ROBOTS = '<meta name="robots" content="noindex, nofollow">'
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
        ("insurance.html", "Insurance & fees"), ("pay.html", "Pay"), ("contact.html", "Contact")]
 
+# One page per service: service id -> file name
+SVC_PAGE = {"assessment": "initial-consultation.html", "evaluation": "evaluations.html",
+            "therapy": "psychotherapy.html", "integrative": "integrative-therapy.html",
+            "telehealth": "telehealth.html"}
+
 
 def page(file, title, desc, body):
-    nav = "".join(
-        f'<a href="{h}"{" aria-current=page" if h == file else ""}>{t}</a>' for h, t in NAV)
+    def cur(h):
+        if h == file:
+            return " aria-current=page"
+        return " aria-current=true" if h == "services.html" and file in SVC_PAGE.values() else ""
+    nav = "".join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,7 +55,8 @@ def page(file, title, desc, body):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://victoriavonberg.com/assets/og.jpg">
-<meta property="og:url" content="https://victoriavonberg.com/{'' if file == 'index.html' else file}">
+<meta property="og:url" content="https://victoriavonberg.com{url(file)}">
+<link rel="canonical" href="https://victoriavonberg.com{url(file)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
@@ -63,11 +83,11 @@ def page(file, title, desc, body):
   </div>
   <div>
     <p class="fh">Care</p>
-    <a href="services.html#assessment">Initial consultation</a>
-    <a href="services.html#therapy">Individual psychotherapy</a>
-    <a href="services.html#integrative">Holistic integrative therapy</a>
-    <a href="services.html#evaluation">Evaluations &amp; diagnosis</a>
-    <a href="services.html#telehealth">Telehealth therapy</a>
+    <a href="initial-consultation.html">Initial consultation</a>
+    <a href="psychotherapy.html">Individual psychotherapy</a>
+    <a href="integrative-therapy.html">Holistic integrative therapy</a>
+    <a href="evaluations.html">Evaluations &amp; diagnosis</a>
+    <a href="telehealth.html">Telehealth therapy</a>
   </div>
   <div>
     <p class="fh">Practice</p>
@@ -88,6 +108,8 @@ def page(file, title, desc, body):
 <script src="main.js"></script>
 </body>
 </html>"""
+    if CLEAN:
+        html = re.sub(r"""(href=)(["'])([\w-]+\.html)""", lambda m: m[1] + m[2] + url(m[3]), html)
     (OUT / file).write_text(html)
 
 
@@ -150,7 +172,7 @@ def card(s):
     return f"""<article class="card">
   <h3>{name}</h3><p>{lead}</p><ul>{lis}</ul>
   <p class="who"><strong>Who is this for?</strong> {who}</p>
-  <a class="link" href="services.html#{sid}">Learn more</a>
+  <a class="link" href="{SVC_PAGE[sid]}" aria-label="Learn more: {name}">Learn more</a>
 </article>"""
 
 
@@ -285,9 +307,10 @@ blocks = ""
 for sid, name, lead, bullets, who in SERVICES:
     lis = "".join(f"<li>{b}</li>" for b in bullets)
     blocks += f"""<article class="svc" id="{sid}">
-  <h2>{name}</h2>
+  <h2><a href="{SVC_PAGE[sid]}">{name}</a></h2>
   <div class="two">
-    <div><p class="lede">{lead}</p><p><strong>Who is this for?</strong> {who}</p></div>
+    <div><p class="lede">{lead}</p><p><strong>Who is this for?</strong> {who}</p>
+    <p><a class="link" href="{SVC_PAGE[sid]}" aria-label="Learn more: {name}">Learn more</a></p></div>
     <ul>{lis}</ul>
   </div>
 </article>"""
@@ -313,6 +336,150 @@ services = f"""
 """
 page("services.html", "Services · Victoria von Berg Mental Health Care",
      "Initial consultation, psychotherapy, holistic integrative therapy, and comprehensive evaluations including ADHD, adult autism, ESA, MHLA and disability leave, in New York.", services)
+
+# ---------------- ONE PAGE PER SERVICE ----------------
+# detail = (section heading, intro, [(anchor, heading, text), ...])
+DETAIL = {
+    "assessment": dict(
+        title="Initial Consultation &amp; Assessment",
+        desc="A 60-minute first visit with Victoria von Berg, in person on Fifth Avenue or by video in New York State.",
+        detail=("What we talk about", "The first visit is a conversation, at your pace. You decide how much to share.", [
+            ("", "What brings you in", "What has been happening, how long it has been going on, and how it affects your days."),
+            ("", "Your history", "Your health, your family and relationships, and any care you have had before, including what helped and what didn't."),
+            ("", "How you are doing now", "Screening for anxiety, depression, attention and mood concerns."),
+            ("", "What you want to change", "Your goals, in your own words. They shape the plan."),
+        ]),
+        steps=("How it works", [
+            ("Before", "Send a short inquiry. We reply within one business day to find a time and check your insurance."),
+            ("During", "About 60 minutes with Victoria. You are welcome to bring notes, prior records or questions, but none are required."),
+            ("After", "You have a clear, written plan of care and any referrals you need. There is no obligation to continue."),
+        ]),
+        faq=[
+            ("Do I need to know what kind of help I want?", "No. Helping you work that out is what the first visit is for."),
+            ("Can my first visit be by video?", "Yes, as long as you are in New York State at the time of the visit."),
+            ("Will I get a diagnosis at the first visit?", "It depends on what brings you in. If the question needs a closer look, Victoria may recommend a <a href='evaluations.html'>comprehensive evaluation</a>."),
+        ]),
+    "evaluation": dict(
+        title="Comprehensive Evaluations &amp; Diagnosis",
+        desc="Comprehensive diagnostic evaluations for adults in New York: ADHD, adult autism, second opinions, ESA, mental health leave and accommodations.",
+        detail=("Types of evaluations", "Not sure which one you need? Tell us what you need it for, and we'll help you choose.", [
+            ("diagnostic", "Diagnostic assessment", "A full look at your symptoms, history and daily life, to understand what is going on and what may help."),
+            ("second-opinion", "Second opinions", "A fresh review when a diagnosis doesn't seem to fit, or treatment hasn't helped the way you hoped."),
+            ("adhd", "Adult ADHD", "For lifelong or newly noticed trouble with focus, organization or follow-through, including whether something else, such as anxiety or poor sleep, may explain it."),
+            ("autism", "Adult autism", "For adults who have long wondered whether autism explains how they experience social life, routine or the senses."),
+            ("esa", "Emotional support animal (ESA)", "A clinical evaluation of whether an emotional support animal is part of appropriate care for you, most often for housing."),
+            ("leave", "Mental health and disability leave", "An evaluation for a mental health leave of absence (MHLA) or disability leave, when your health is affecting your ability to work."),
+            ("accommodations", "Work and school accommodations", "Documentation of how a condition affects you, and which adjustments may help, when clinically appropriate."),
+        ]),
+        steps=("How it works", [
+            ("Consultation", "Every new client begins with a <a href='initial-consultation.html'>first visit</a>, where we agree on the question you need answered."),
+            ("Evaluation", "An in-depth clinical evaluation focused on that question. Prior records are helpful if you have them."),
+            ("Written summary", "Your diagnosis, if there is one, with recommendations and referrals."),
+        ]),
+        faq=[
+            ("Is a letter or diagnosis guaranteed?", "No. The evaluation comes first, and documentation is provided only when it is clinically appropriate."),
+            ("Who decides whether my leave or accommodation is approved?", "Your employer, school, insurer or landlord. Our part is an honest clinical evaluation and, when appropriate, clear documentation."),
+            ("Can you prescribe medication if I'm diagnosed?", "No. Psychotherapists do not prescribe. When medication may help, Victoria refers you to trusted psychiatric providers for medication management."),
+            ("Does insurance cover evaluations?", "It depends on your plan. Send us the plan name and we'll check your benefits before your first visit."),
+        ]),
+    "therapy": dict(
+        title="Individual Psychotherapy",
+        desc="One-to-one psychotherapy for adults with Victoria von Berg, in person on Fifth Avenue or by video across New York State.",
+        detail=("What therapy can help with", "People come for many reasons. These are some of the most common.", [
+            ("", "Anxiety, mood and stress", "Practical tools for worry, low mood and burnout, and time to understand what keeps them going."),
+            ("", "Relationships", "Patterns that repeat, conflict that doesn't resolve, or feeling unheard by the people close to you."),
+            ("", "Loss and life transitions", "Grief, divorce, a new role, a move, or a life between countries and cultures."),
+            ("", "Confidence and work", "Self-esteem, performance pressure, and the gap between how things look and how they feel."),
+        ]),
+        steps=("How it works", [
+            ("Start with a consultation", "A 60-minute <a href='initial-consultation.html'>first visit</a> to understand what you need."),
+            ("Meet regularly", "Weekly or biweekly sessions with Victoria, in person or by video."),
+            ("Check in on progress", "We review your goals together along the way and adjust the plan when something isn't working."),
+        ]),
+        faq=[
+            ("How long does therapy take?", "There is no set length. You and Victoria review your progress and decide together."),
+            ("Will I see the same person each time?", "Yes. You see Victoria at every session."),
+            ("Can I switch between office and video?", "Yes. Many people combine the two. See <a href='telehealth.html'>telehealth therapy</a>."),
+            ("What if medication might help?", "Victoria refers you to trusted psychiatric providers and, with your consent, works alongside them and your physician."),
+        ]),
+    "integrative": dict(
+        title="Holistic Integrative Therapy",
+        desc="Whole-person psychotherapy with Victoria von Berg: talk therapy together with sleep, nutrition, movement and mind-body practices.",
+        detail=("What we look at", "Mood and resilience depend on more than thoughts. Alongside talk therapy, we look at the foundations.", [
+            ("", "Sleep and rest", "How you sleep, what gets in the way, and habits that may help."),
+            ("", "Nutrition and movement", "How eating and activity affect your energy and mood, with changes that fit your life."),
+            ("", "Stress and mind-body practices", "Simple practices that help you settle your body and recover from stress."),
+            ("", "Supplements and herbs", "Evidence-informed guidance, always coordinated with your physician, because some interact with medications."),
+        ]),
+        steps=("How it works", [
+            ("Start with a consultation", "A 60-minute <a href='initial-consultation.html'>first visit</a> that covers your health and daily life as well as your mood."),
+            ("Choose a few changes", "You and Victoria pick what matters most, so it stays manageable."),
+            ("Build on what works", "We keep what helps, drop what doesn't, and continue alongside talk therapy."),
+        ]),
+        faq=[
+            ("Does this replace medical care or medication?", "No. It works alongside your medical care. Please don't start, stop or change a medication or supplement without talking to your physician."),
+            ("Do I have to take supplements?", "No. They are optional, and many people don't use them."),
+            ("Can I combine it with regular therapy?", "Yes. Integrative therapy includes talk therapy, and you can focus on either one."),
+        ],
+        note="Guidance on supplements, herbs and lifestyle is part of an integrative psychotherapy approach and is coordinated with your physician. It does not replace medical care."),
+    "telehealth": dict(
+        title="Telehealth Therapy",
+        desc="Secure video therapy with Victoria von Berg for adults anywhere in New York State.",
+        detail=("What you'll need", "Video sessions are simple to set up.", [
+            ("", "To be in New York State", "You need to be in the state at the time of each session, because that is where Victoria is licensed."),
+            ("", "A private space", "Somewhere you can talk freely. A closed door and headphones help."),
+            ("", "A device with a camera", "A phone, tablet or computer with a steady internet connection."),
+            ("", "A backup phone number", "So we can reach you if the connection drops."),
+        ]),
+        steps=("How it works", [
+            ("Request an appointment", "Choose telehealth on the <a href='contact.html'>inquiry form</a>. We reply within one business day."),
+            ("Meet by video", "Your first visit is about 60 minutes, the same as in the office."),
+            ("Continue your way", "Stay with video, come to Fifth Avenue, or combine the two."),
+        ]),
+        faq=[
+            ("What if I'm traveling outside New York?", "We can't hold a session while you are out of state, but we're glad to reschedule. Please give at least 24 hours' notice."),
+            ("Does insurance cover telehealth?", "It depends on your plan. Send us the plan name and we'll check your benefits before your first visit."),
+            ("Is video right for everyone?", "Not always. If in-person care would serve you better, Victoria will tell you. This practice does not provide emergency services: in a crisis, call or text 988, or call 911."),
+        ]),
+}
+
+for sid, name, lead, bullets, who in SERVICES:
+    d = DETAIL[sid]
+    lis = "".join(f"<li>{b}</li>" for b in bullets)
+    dh, dp, items = d["detail"]
+    grid = "".join(f'<div{f" id={chr(34)}{a}{chr(34)}" if a else ""}><h3>{h}</h3><p>{t}</p></div>' for a, h, t in items)
+    sh, steps = d["steps"]
+    ol = "".join(f"<li><h3>{h}</h3><p>{t}</p></li>" for h, t in steps)
+    qs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in d["faq"])
+    note = f'<p class="note after">{d["note"]}</p>' if "note" in d else ""
+    others = "".join(f'<li><a href="{SVC_PAGE[o[0]]}">{o[1]}</a></li>' for o in SERVICES if o[0] != sid)
+    body = f"""
+<section class="band intro"><div class="wrap narrow">
+  <p class="kicker"><a href="services.html">Services</a></p>
+  <h1>{name}</h1>
+  <p class="lede">{lead}</p>
+  <p class="actions"><a class="btn" href="contact.html">Request an appointment</a><a class="link" href="tel:{TEL}">or call {PHONE}</a></p>
+</div></section>
+<section class="band"><div class="wrap"><div class="svc two">
+  <div><h2>What's included</h2><p class="who"><strong>Who is this for?</strong> {who}</p></div>
+  <ul>{lis}</ul>
+</div></div></section>
+<section class="band tint"><div class="wrap">
+  <h2>{dh}</h2><p class="lede">{dp}</p>
+  <div class="items">{grid}</div>{note}
+</div></section>
+<section class="band"><div class="wrap steps three"><h2>{sh}</h2><ol>{ol}</ol></div></section>
+<section class="band tint"><div class="wrap narrow">
+  <h2>Common questions</h2>
+  <div class="faq">{qs}</div>
+</div></section>
+<section class="band"><div class="wrap narrow">
+  <h2>Other services</h2>
+  <ul class="chips links">{others}</ul>
+</div></section>
+{cta()}
+"""
+    page(SVC_PAGE[sid], f"{d['title']} · Victoria von Berg", d["desc"], body)
 
 # ---------------- INSURANCE ----------------
 FAQ = [
@@ -416,6 +583,9 @@ page("contact.html", "Contact · Victoria von Berg Mental Health Care",
      "Request an appointment with Victoria von Berg, licensed psychotherapist on Fifth Avenue, New York.", contact)
 
 (OUT / "main.js").write_text(f"""{{
+// Old links such as /services.html still open; show the clean address instead.
+if(/(^|\\.)victoriavonberg\\.com$/.test(location.hostname)&&/\\.html$/.test(location.pathname))
+  history.replaceState(null,'',location.pathname.replace(/index\\.html$/,'').replace(/\\.html$/,'')+location.search+location.hash);
 const b=document.querySelector('.menu'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 const f=document.getElementById('inquiry');

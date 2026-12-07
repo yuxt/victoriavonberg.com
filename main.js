@@ -10,7 +10,7 @@ if(f)f.addEventListener('submit',async e=>{
   const s=f.querySelector('.status'),btn=f.querySelector('button[type=submit]'),say=(t,bad)=>{s.textContent=t;s.classList.toggle('bad',!!bad)};
   if(btn.disabled)return;
   if(!f.fullname.value.trim()||!f.email.checkValidity()||!f.email.value||!f.adult.checked){say('Please add your name, a valid email, and confirm the checkbox.',true);return}
-  const d=new FormData(f),url='';
+  const d=new FormData(f),url='https://script.google.com/macros/s/AKfycbxLcrJBXYNZfnV9-lGBj3arhqVD3fp89eLcApnTWm84isDA0j11oSiFBIVazhyZa5UkKA/exec';
   if(!url){
     const body=['Name: '+d.get('fullname'),'Email: '+d.get('email'),'Phone: '+(d.get('phone')||''),'Format: '+d.get('format'),'Insurance: '+(d.get('insurance')||''),'',d.get('message')||''].join('\n');
     location.href='mailto:care@victoriavonberg.com?subject='+encodeURIComponent('New client inquiry')+'&body='+encodeURIComponent(body);

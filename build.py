@@ -26,7 +26,7 @@ ADDR2 = "New York, NY 10001"
 SMS = f"sms:{TEL}?&amp;body=Hi%2C%20please%20send%20me%20an%20Ivy%20Pay%20link.%20My%20name%20is%20"
 # Google Apps Script web app that emails contact-form inquiries (code in form/). Ends in /exec.
 # While empty, the form opens the visitor's own email app instead.
-FORM_URL = ""
+FORM_URL = "https://script.google.com/macros/s/AKfycbxLcrJBXYNZfnV9-lGBj3arhqVD3fp89eLcApnTWm84isDA0j11oSiFBIVazhyZa5UkKA/exec"
 MAPS = "https://www.google.com/maps/search/?api=1&query=276+5th+Ave+New+York+NY+10001"
 
 # Preview phase: keep out of search engines. Set ROBOTS = "" when going live on victoriavonberg.com.
@@ -575,7 +575,7 @@ contact = f"""
       <label>Insurance plan (optional)<input name="insurance"></label>
     </div>
     <label>What are you looking for?<textarea name="message" rows="5" placeholder="For example: therapy for anxiety, a second-opinion evaluation, a question about insurance"></textarea></label>
-    <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" readonly data-1p-ignore data-lpignore="true"></label></p>
     <label class="check"><input type="checkbox" name="adult" value="yes" required> I am 18 or older and I understand this form is not for emergencies.</label>
     <button class="btn" type="submit">Send inquiry</button>
     <p class="status" role="status" aria-live="polite"></p>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site builder for victoriavonberg.com — shared header/footer, main pages plus one page per service."""
-import pathlib, re, sys
+import hashlib, pathlib, re, sys
 
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "out")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -9,6 +9,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 # which GitHub Pages serves from that file. Pass --html-links to keep .html links, for viewing a copy
 # on a server that can't do this.
 CLEAN = "--html-links" not in sys.argv
+
+
+# Changes whenever the site does, so browsers never mix new pages with an old cached style.css or main.js
+HERE = pathlib.Path(__file__).resolve().parent
+VERSION = hashlib.sha1((HERE / "build.py").read_bytes() + (HERE / "style.css").read_bytes()).hexdigest()[:8]
 
 
 def url(file):
@@ -119,6 +124,7 @@ def page(file, title, desc, body):
             return attr + up + path
         return attr + (url(path) if path.endswith(".html") else "/" + path)
     html = re.sub(r"""((?:href|src)=["'])((?:[\w-]+/)*[\w-]+\.(?:html|css|js|jpg))(?=["'#])""", local, html)
+    html = html.replace('style.css"', f'style.css?v={VERSION}"').replace('main.js"', f'main.js?v={VERSION}"')
     (OUT / file).parent.mkdir(parents=True, exist_ok=True)
     (OUT / file).write_text(html)
 
@@ -576,7 +582,7 @@ contact = f"""
       <label>Insurance plan (optional)<input name="insurance"></label>
     </div>
     <label>What are you looking for?<textarea name="message" rows="5" placeholder="For example: therapy for anxiety, a second-opinion evaluation, a question about insurance"></textarea></label>
-    <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" readonly data-1p-ignore data-lpignore="true"></label></p>
+    <p class="hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Website<input name="website" tabindex="-1" autocomplete="off" readonly data-1p-ignore data-lpignore="true"></label></p>
     <label class="check"><input type="checkbox" name="adult" value="yes" required> I am 18 or older and I understand this form is not for emergencies.</label>
     <button class="btn" type="submit">Send inquiry</button>
     <p class="status" role="status" aria-live="polite"></p>

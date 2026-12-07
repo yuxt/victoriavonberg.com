@@ -67,11 +67,11 @@ def page(file, title, desc, body):
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <span>Licensed in New York State · In person on Fifth Avenue and by telehealth statewide</span>
+  <span>New York State LCSW · In person on Fifth Avenue and by telehealth statewide</span>
   <a href="tel:{TEL}">{PHONE}</a>
 </div></div>
 <header class="site"><div class="wrap">
-  <a class="brand" href="index.html"><span class="name">Victoria von Berg</span><span class="sub">Mental Health Care · New York</span></a>
+  <a class="brand" href="index.html"><span class="name">Victoria von Berg</span><span class="sub">LCSW · Psychotherapist</span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">{nav}<a class="btn small" href="contact.html">Request an appointment</a></nav>
 </div></header>
@@ -86,7 +86,7 @@ def page(file, title, desc, body):
   </div>
   <div>
     <p class="fh">Care</p>
-    <a href="services/initial-consultation.html">Initial consultation</a>
+    <a href="services/initial-consultation.html">Initial clinical assessment</a>
     <a href="services/psychotherapy.html">Individual psychotherapy</a>
     <a href="services/integrative-therapy.html">Holistic integrative therapy</a>
     <a href="services/evaluations.html">Evaluations &amp; diagnosis</a>
@@ -106,7 +106,7 @@ def page(file, title, desc, body):
     <p class="crisis">In a crisis, call or text <a href="tel:988">988</a> or call <a href="tel:911">911</a>. This practice does not provide emergency services.</p>
   </div>
 </div>
-<div class="wrap legal">© 2026 Victoria von Berg · Licensed psychotherapist, New York State</div>
+<div class="wrap legal">© 2026 Victoria von Berg, LCSW · Psychotherapist, New York State</div>
 </footer>
 <script src="main.js"></script>
 </body>
@@ -131,8 +131,8 @@ def cta(h="Ready to begin?", p="New clients are welcome. Send a short inquiry an
 
 
 SERVICES = [
-    ("assessment", "Initial consultation &amp; assessment",
-     "A 60-minute first visit to understand your history, what brings you in now, and what you want to change.",
+    ("assessment", "Initial clinical assessment",
+     "Your first visit is a billable clinical appointment to understand your history, what brings you in now, and what you want to change.",
      ["A careful review of your history, symptoms and goals",
       "Screening for anxiety, depression, attention and mood concerns",
       "A clear, written plan of care you can take with you",
@@ -194,10 +194,10 @@ home = f"""
   <div class="copy">
     <p class="kicker">Mental health care on Fifth Avenue, New York</p>
     <h1>Primary care for your mental health.</h1>
-    <p class="lede">Victoria von Berg is a licensed psychotherapist trained at Columbia University in New York City, and the founder of a boutique mental health practice in Manhattan. One clinician who knows your story, for assessment, ongoing therapy and everything in between.</p>
+    <p class="lede">One clinician who knows your story. Victoria von Berg, LCSW, brings assessment, psychotherapy, and referrals together so you do not have to start over at every step.</p>
     <p class="actions"><a class="btn" href="contact.html">Request an appointment</a><a class="link" href="about.html">Meet Victoria</a></p>
   </div>
-  <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Victoria von Berg, licensed psychotherapist" width="1000" height="1500"></figure>
+  <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Portrait of Victoria von Berg" width="1000" height="1500"></figure>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -205,7 +205,7 @@ home = f"""
     <h2>A boutique practice built around continuity of care</h2>
   </div>
   <div>
-    <p>Most of us see a physician who knows our history, follows us over the years and works with specialists when we need them. Mental health deserves the same. This practice offers one consistent point of care: a thorough first assessment, evidence-based psychotherapy, and coordination with your doctors when you'd like it.</p>
+    <p>We bring the continuity of primary care to mental health: Victoria starts with a thorough assessment, provides ongoing psychotherapy, and coordinates with your other clinicians with your permission. This approach complements medical primary care; it does not replace it.</p>
   </div>
 </div>
 <div class="wrap pillars">
@@ -217,14 +217,14 @@ home = f"""
 <section class="band tint"><div class="wrap meet">
   <div>
     <h2>Meet Victoria von Berg</h2>
-    <p class="role">Founder &amp; CEO · Licensed Psychotherapist</p>
+    <p class="role">Founder &amp; CEO · LCSW · Psychotherapist</p>
     <p>Victoria trained in advanced clinical practice at Columbia University School of Social Work in New York City and is licensed in New York State. Her work centers on comprehensive mental health evaluation, individual psychotherapy and holistic integrative therapy for adults, with particular attention to professionals, women at a crossroads, and people who have felt unheard elsewhere.</p>
     <p>She founded her practice on a simple idea: care for the mind should be as thorough, personal and respectful as the best of medicine.</p>
     <p><a class="btn ghost" href="about.html">Read Victoria's story</a></p>
   </div>
   <ul class="creds">
     <li><span>Education</span>Columbia University School of Social Work, New York City: Master of Social Work, Advanced Clinical Practice</li>
-    <li><span>License</span>Licensed psychotherapist, New York State</li>
+    <li><span>License</span>Licensed Clinical Social Worker (LCSW), New York State</li>
         <li><span>Languages</span>Sessions in English and Russian</li>
   </ul>
 </div></section>
@@ -244,7 +244,7 @@ home = f"""
   <ol>
     <li><h3>Send an inquiry</h3><p>Tell us briefly what you are looking for. No sensitive details needed yet.</p></li>
     <li><h3>We reply within one business day</h3><p>To answer questions, check your insurance and find a time.</p></li>
-    <li><h3>Your first visit</h3><p>A 60-minute consultation, in person or by video.</p></li>
+    <li><h3>Your first visit</h3><p>A billable clinical appointment, in person or by video.</p></li>
     <li><h3>A plan of care</h3><p>You leave knowing what we recommend, and why.</p></li>
   </ol>
 </div></section>
@@ -268,7 +268,7 @@ home = f"""
 {cta()}
 """
 page("index.html", "Victoria von Berg · Mental Health Care in New York",
-     "Licensed psychotherapist trained at Columbia University in New York City. Comprehensive diagnostic evaluations, including ADHD, adult autism, ESA and leave evaluations; psychotherapy; holistic integrative therapy.",
+     "Victoria von Berg, LCSW, offers psychotherapy, comprehensive mental health evaluations and coordinated care in Manhattan and by telehealth across New York State.",
      home)
 
 # ---------------- ABOUT ----------------
@@ -277,18 +277,18 @@ about = f"""
   <div class="copy">
     <p class="kicker">About</p>
     <h1>Victoria von Berg</h1>
-    <p class="role big">Founder &amp; CEO · Licensed Psychotherapist</p>
-    <p class="lede">Victoria is a licensed psychotherapist trained at Columbia University in New York City, and the founder of a boutique mental health practice on Fifth Avenue. She sees adults in person in Manhattan and by telehealth across New York State.</p>
+    <p class="role big">Founder &amp; CEO · LCSW · Psychotherapist</p>
+    <p class="lede">Victoria is a New York State Licensed Clinical Social Worker (LCSW), a psychotherapist trained at Columbia University in New York City, and the founder of a boutique mental health practice on Fifth Avenue. She sees adults in person in Manhattan and by telehealth across New York State.</p>
   </div>
   <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Portrait of Victoria von Berg" width="1000" height="1500"></figure>
 </div></section>
 
 <section class="band"><div class="wrap prose">
   <h2>Training &amp; credentials</h2>
-  <p>Victoria earned her Master of Social Work in Advanced Clinical Practice at Columbia University School of Social Work in New York City, where her training focused on clinical assessment and psychotherapy with adults. She is licensed to practice in New York State.</p>
+  <p>Victoria earned her Master of Social Work in Advanced Clinical Practice at Columbia University School of Social Work in New York City, where her training focused on clinical assessment and psychotherapy with adults. She is licensed in New York State as a Licensed Clinical Social Worker (LCSW).</p>
 
   <h2>Philosophy of care</h2>
-  <p>Victoria approaches mental health the way a good primary care physician approaches the body: by getting to know the whole person, over time. She begins with a careful assessment, because the right help depends on an accurate understanding of what is going on.</p>
+  <p>Victoria brings the continuity of primary care to mental health by getting to know you and following your progress over time. She begins with a careful assessment, because the right help depends on an accurate understanding of what is going on.</p>
   <p>From there, care is collaborative. You set the goals; she brings clinical structure, honest feedback and evidence-based tools. Each stage ends with clarity about what comes next. And when other professionals are part of your care, she coordinates with them, with your permission, so you don't have to carry your story from office to office.</p>
   <p>Her approach is holistic and integrative. Alongside psychotherapy, she looks at the foundations that shape mood and resilience, including sleep, nutrition, movement and stress, and can discuss the role of supplements and herbs, always coordinated with your physician. When medication may help, she refers to trusted psychiatric providers for medication management.</p>
   <p>The practice is intentionally small. Privacy, punctuality and a calm, unhurried room are part of the treatment.</p>
@@ -307,10 +307,10 @@ about = f"""
   <h2>Languages</h2>
   <p>Sessions are available in English and Russian.</p>
 </div></section>
-{cta("Schedule a consultation", f"Call {PHONE} or send a short inquiry. Victoria sees clients in person on Fifth Avenue and by telehealth across New York State.")}
+{cta("Request a first appointment", f"Call {PHONE} or send a short inquiry. Victoria sees clients in person on Fifth Avenue and by telehealth across New York State.")}
 """
-page("about.html", "About Victoria von Berg · Licensed Psychotherapist, NYC",
-     "Victoria von Berg, founder and CEO, licensed psychotherapist trained at Columbia University in New York City.", about)
+page("about.html", "About Victoria von Berg, LCSW · Psychotherapist, NYC",
+     "Victoria von Berg, LCSW, is a New York psychotherapist trained at Columbia University.", about)
 
 # ---------------- SERVICES ----------------
 blocks = ""
@@ -328,7 +328,7 @@ services = f"""
 <section class="band intro"><div class="wrap narrow">
   <p class="kicker">Services</p>
   <h1>Care that starts with understanding</h1>
-  <p class="lede">Every new client begins with a consultation. From there, we recommend the kind of care that fits: ongoing therapy, an in-depth evaluation, or a referral to the right specialist.</p>
+  <p class="lede">Care starts with an initial clinical assessment. Together, you and Victoria decide what fits: ongoing psychotherapy, an in-depth evaluation, or a referral to the right specialist.</p>
 </div></section>
 <section class="band"><div class="wrap">{blocks}</div></section>
 <section class="band tint"><div class="wrap two">
@@ -337,7 +337,7 @@ services = f"""
 </div></section>
 <section class="band"><div class="wrap prose">
   <h2>What to expect at your first visit</h2>
-  <p>Your consultation lasts about 60 minutes. Victoria will ask about what brings you in, your history, your health and the people in your life, and what you'd like to be different. You are welcome to bring notes, prior records or questions.</p>
+  <p>Your first visit is a billable clinical appointment. Victoria will ask about what brings you in, your history, your health and the people in your life, and what you'd like to be different. You are welcome to bring notes, prior records or questions.</p>
   <p>By the end, you will have a clear recommendation for next steps. There is no obligation to continue.</p>
   <p class="note">Guidance on supplements, herbs and lifestyle is part of an integrative psychotherapy approach and is coordinated with your physician. It does not replace medical care.</p>
   <p class="note">Psychotherapists do not prescribe medication. When medication may help, Victoria offers referrals to trusted psychiatric providers for medication management and coordinates with them and your primary care physician.</p>
@@ -345,7 +345,7 @@ services = f"""
 {cta()}
 """
 page("services.html", "Services · Victoria von Berg Mental Health Care",
-     "Initial consultation, psychotherapy, holistic integrative therapy, and comprehensive evaluations including ADHD, adult autism, ESA, MHLA and disability leave, in New York.", services)
+     "Initial clinical assessment, psychotherapy, holistic integrative therapy, and comprehensive evaluations including ADHD, adult autism, ESA, MHLA and disability leave, in New York.", services)
 if CLEAN:  # so /services/ (with a slash) also opens, now that there is a services/ folder
     (OUT / "services").mkdir(exist_ok=True)
     (OUT / "services" / "index.html").write_text((OUT / "services.html").read_text())
@@ -354,8 +354,8 @@ if CLEAN:  # so /services/ (with a slash) also opens, now that there is a servic
 # detail = (section heading, intro, [(anchor, heading, text), ...])
 DETAIL = {
     "assessment": dict(
-        title="Initial Consultation &amp; Assessment",
-        desc="A 60-minute first visit with Victoria von Berg, in person on Fifth Avenue or by video in New York State.",
+        title="Initial Clinical Assessment",
+        desc="Your first visit with Victoria von Berg, LCSW: a clinical assessment, in person on Fifth Avenue or by video in New York State.",
         detail=("What we talk about", "The first visit is a conversation, at your pace. You decide how much to share.", [
             ("", "What brings you in", "What has been happening, how long it has been going on, and how it affects your days."),
             ("", "Your history", "Your health, your family and relationships, and any care you have had before, including what helped and what didn't."),
@@ -364,10 +364,11 @@ DETAIL = {
         ]),
         steps=("How it works", [
             ("Before", "Send a short inquiry. We reply within one business day to find a time and check your insurance."),
-            ("During", "About 60 minutes with Victoria. You are welcome to bring notes, prior records or questions, but none are required."),
+            ("During", "You meet with Victoria, in person or by video. You are welcome to bring notes, prior records or questions, but none are required."),
             ("After", "You have a clear, written plan of care and any referrals you need. There is no obligation to continue."),
         ]),
         faq=[
+            ("Is the first visit free?", "No. It is a billable clinical appointment. We'll check your insurance or share the fee before you book."),
             ("Do I need to know what kind of help I want?", "No. Helping you work that out is what the first visit is for."),
             ("Can my first visit be by video?", "Yes, as long as you are in New York State at the time of the visit."),
             ("Will I get a diagnosis at the first visit?", "It depends on what brings you in. If the question needs a closer look, Victoria may recommend a <a href='services/evaluations.html'>comprehensive evaluation</a>."),
@@ -385,7 +386,7 @@ DETAIL = {
             ("accommodations", "Work and school accommodations", "Documentation of how a condition affects you, and which adjustments may help, when clinically appropriate."),
         ]),
         steps=("How it works", [
-            ("Consultation", "Every new client begins with a <a href='services/initial-consultation.html'>first visit</a>, where we agree on the question you need answered."),
+            ("Initial assessment", "Every new client begins with a <a href='services/initial-consultation.html'>first visit</a>, where we agree on the question you need answered."),
             ("Evaluation", "An in-depth clinical evaluation focused on that question. Prior records are helpful if you have them."),
             ("Written summary", "Your diagnosis, if there is one, with recommendations and referrals."),
         ]),
@@ -405,7 +406,7 @@ DETAIL = {
             ("", "Confidence and work", "Self-esteem, performance pressure, and the gap between how things look and how they feel."),
         ]),
         steps=("How it works", [
-            ("Start with a consultation", "A 60-minute <a href='services/initial-consultation.html'>first visit</a> to understand what you need."),
+            ("Start with an assessment", "A <a href='services/initial-consultation.html'>first visit</a> to understand what you need."),
             ("Meet regularly", "Weekly or biweekly sessions with Victoria, in person or by video."),
             ("Check in on progress", "We review your goals together along the way and adjust the plan when something isn't working."),
         ]),
@@ -425,7 +426,7 @@ DETAIL = {
             ("", "Supplements and herbs", "Evidence-informed guidance, always coordinated with your physician, because some interact with medications."),
         ]),
         steps=("How it works", [
-            ("Start with a consultation", "A 60-minute <a href='services/initial-consultation.html'>first visit</a> that covers your health and daily life as well as your mood."),
+            ("Start with an assessment", "A <a href='services/initial-consultation.html'>first visit</a> that covers your health and daily life as well as your mood."),
             ("Choose a few changes", "You and Victoria pick what matters most, so it stays manageable."),
             ("Build on what works", "We keep what helps, drop what doesn't, and continue alongside talk therapy."),
         ]),
@@ -446,7 +447,7 @@ DETAIL = {
         ]),
         steps=("How it works", [
             ("Request an appointment", "Choose telehealth on the <a href='contact.html'>inquiry form</a>. We reply within one business day."),
-            ("Meet by video", "Your first visit is about 60 minutes, the same as in the office."),
+            ("Meet by video", "Your first visit is a clinical appointment, the same as in the office."),
             ("Continue your way", "Stay with video, come to Fifth Avenue, or combine the two."),
         ]),
         faq=[
@@ -561,7 +562,7 @@ contact = f"""
 <section class="band intro"><div class="wrap narrow">
   <p class="kicker">Contact</p>
   <h1>Request an appointment</h1>
-  <p class="lede">Send a short note and we'll reply within one business day. Please don't include detailed health information here; we'll talk about that privately.</p>
+  <p class="lede">Send a short note and we'll reply within one business day. Your first visit is a billable clinical appointment. Please don't include detailed health information in your inquiry.</p>
 </div></section>
 <section class="band"><div class="wrap contact">
   <form id="inquiry" novalidate>
@@ -594,7 +595,7 @@ contact = f"""
 </div></section>
 """
 page("contact.html", "Contact · Victoria von Berg Mental Health Care",
-     "Request an appointment with Victoria von Berg, licensed psychotherapist on Fifth Avenue, New York.", contact)
+     "Request an appointment with Victoria von Berg, LCSW, a psychotherapist on Fifth Avenue in New York City.", contact)
 
 (OUT / "main.js").write_text(f"""{{
 // Old links such as /services.html still open; show the clean address instead.

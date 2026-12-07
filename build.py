@@ -24,6 +24,9 @@ ADDR1 = "276 Fifth Avenue, Suite 604"
 ADDR2 = "New York, NY 10001"
 # Opens the visitor's texting app with the request already written.
 SMS = f"sms:{TEL}?&amp;body=Hi%2C%20please%20send%20me%20an%20Ivy%20Pay%20link.%20My%20name%20is%20"
+# Google Apps Script web app that emails contact-form inquiries (code in form/). Ends in /exec.
+# While empty, the form opens the visitor's own email app instead.
+FORM_URL = ""
 MAPS = "https://www.google.com/maps/search/?api=1&query=276+5th+Ave+New+York+NY+10001"
 
 # Preview phase: keep out of search engines. Set ROBOTS = "" when going live on victoriavonberg.com.
@@ -572,7 +575,8 @@ contact = f"""
       <label>Insurance plan (optional)<input name="insurance"></label>
     </div>
     <label>What are you looking for?<textarea name="message" rows="5" placeholder="For example: therapy for anxiety, a second-opinion evaluation, a question about insurance"></textarea></label>
-    <label class="check"><input type="checkbox" name="adult" required> I am 18 or older and I understand this form is not for emergencies.</label>
+    <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <label class="check"><input type="checkbox" name="adult" value="yes" required> I am 18 or older and I understand this form is not for emergencies.</label>
     <button class="btn" type="submit">Send inquiry</button>
     <p class="status" role="status" aria-live="polite"></p>
   </form>
@@ -599,13 +603,30 @@ if(/(^|\\.)victoriavonberg\\.com$/.test(location.hostname)&&/\\.html$/.test(loca
 const b=document.querySelector('.menu'),n=document.getElementById('nav');
 if(b)b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 const f=document.getElementById('inquiry');
-if(f)f.addEventListener('submit',e=>{{
+if(f)f.addEventListener('submit',async e=>{{
   e.preventDefault();
-  const s=f.querySelector('.status');
-  if(!f.fullname.value.trim()||!f.email.checkValidity()||!f.email.value||!f.adult.checked){{s.textContent='Please add your name, a valid email, and confirm the checkbox.';return}}
-  const d=new FormData(f),body=['Name: '+d.get('fullname'),'Email: '+d.get('email'),'Phone: '+(d.get('phone')||''),'Format: '+d.get('format'),'Insurance: '+(d.get('insurance')||''),'',d.get('message')||''].join('\\n');
-  location.href='mailto:{EMAIL}?subject='+encodeURIComponent('New client inquiry: '+d.get('fullname'))+'&body='+encodeURIComponent(body);
-  s.textContent='Your email app should open with the message ready to send. If it does not, write to {EMAIL} or call {PHONE}.';
+  const s=f.querySelector('.status'),btn=f.querySelector('button[type=submit]'),say=(t,bad)=>{{s.textContent=t;s.classList.toggle('bad',!!bad)}};
+  if(btn.disabled)return;
+  if(!f.fullname.value.trim()||!f.email.checkValidity()||!f.email.value||!f.adult.checked){{say('Please add your name, a valid email, and confirm the checkbox.',true);return}}
+  const d=new FormData(f),url='{FORM_URL}';
+  if(!url){{
+    const body=['Name: '+d.get('fullname'),'Email: '+d.get('email'),'Phone: '+(d.get('phone')||''),'Format: '+d.get('format'),'Insurance: '+(d.get('insurance')||''),'',d.get('message')||''].join('\\n');
+    location.href='mailto:{EMAIL}?subject='+encodeURIComponent('New client inquiry')+'&body='+encodeURIComponent(body);
+    say('Your email app should open with the message ready to send. If it does not, write to {EMAIL} or call {PHONE}.');return;
+  }}
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';say('');
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);
+  try{{
+    const r=await fetch(url,{{method:'POST',body:new URLSearchParams(d),signal:stop.signal}}),j=await r.json();
+    if(j.error==='invalid'){{say('Please check your name and email address, then try again.',true);btn.disabled=false;btn.textContent=label;return}}
+    if(!j.ok)throw 0;
+    const t=document.createElement('div');t.className='sent';t.tabIndex=-1;t.setAttribute('role','status');
+    t.innerHTML='<h2>Thank you. Your inquiry has been sent.</h2><p>We will reply within one business day. If you need us sooner, call <a href="tel:{TEL}">{PHONE}</a>.</p><p>If you are in crisis, call or text <a href="tel:988">988</a> or call <a href="tel:911">911</a>.</p>';
+    f.replaceWith(t);t.focus({{preventScroll:true}});t.scrollIntoView({{block:'center'}});
+  }}catch(x){{
+    say('Sorry, we could not confirm that your inquiry was sent. Please call {PHONE} or write to {EMAIL}.',true);
+    btn.disabled=false;btn.textContent=label;
+  }}finally{{clearTimeout(timer)}}
 }});
 }}""")
 print("built", sorted(p.name for p in OUT.iterdir()))

@@ -181,3 +181,11 @@ footer .legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(246,243
 .chips.links a{display:block;padding:10px 18px;text-decoration:none;font-weight:600;border-radius:40px}
 .chips.links a:hover{color:var(--brick)}
 @media(max-width:700px){.items{grid-template-columns:1fr}}
+
+/* contact form: sent message, errors, hidden spam trap */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status.bad{color:var(--brick)}
+form .btn:disabled{opacity:.6;cursor:default}
+.sent{background:var(--stone);padding:clamp(24px,4vw,44px);align-self:start}
+.sent:focus{outline:none}
+.sent p:last-child{margin:0}

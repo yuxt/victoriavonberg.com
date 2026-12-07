@@ -24,4 +24,5 @@ The site is currently served at the github.io URL and is hidden from search engi
    (DNS only / grey cloud until GitHub issues the certificate).
 4. Repo Settings → Pages → custom domain `victoriavonberg.com`, tick Enforce HTTPS.
 
-The contact form opens the visitor's email app addressed to care@victoriavonberg.com.
+The contact form posts to a Google Apps Script web app (source in `form/`), which emails care@victoriavonberg.com.
+Its address is `FORM_URL` in `build.py`; while that is empty, the form opens the visitor's email app instead.

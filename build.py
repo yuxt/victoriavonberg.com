@@ -36,7 +36,7 @@ NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Servi
        ("insurance.html", "Insurance & fees"), ("pay.html", "Pay"), ("contact.html", "Contact")]
 
 # One page per service: service id -> file name
-SVC_PAGE = {"assessment": "services/initial-consultation.html", "evaluation": "services/evaluations.html",
+SVC_PAGE = {"assessment": "services/initial-assessment.html", "evaluation": "services/evaluations.html",
             "therapy": "services/psychotherapy.html", "integrative": "services/integrative-therapy.html",
             "telehealth": "services/telehealth.html"}
 
@@ -86,7 +86,7 @@ def page(file, title, desc, body):
   </div>
   <div>
     <p class="fh">Care</p>
-    <a href="services/initial-consultation.html">Initial clinical assessment</a>
+    <a href="services/initial-assessment.html">Initial clinical assessment</a>
     <a href="services/psychotherapy.html">Individual psychotherapy</a>
     <a href="services/integrative-therapy.html">Holistic integrative therapy</a>
     <a href="services/evaluations.html">Evaluations &amp; diagnosis</a>
@@ -386,7 +386,7 @@ DETAIL = {
             ("accommodations", "Work and school accommodations", "Documentation of how a condition affects you, and which adjustments may help, when clinically appropriate."),
         ]),
         steps=("How it works", [
-            ("Initial assessment", "Every new client begins with a <a href='services/initial-consultation.html'>first visit</a>, where we agree on the question you need answered."),
+            ("Initial assessment", "Every new client begins with a <a href='services/initial-assessment.html'>first visit</a>, where we agree on the question you need answered."),
             ("Evaluation", "An in-depth clinical evaluation focused on that question. Prior records are helpful if you have them."),
             ("Written summary", "Your diagnosis, if there is one, with recommendations and referrals."),
         ]),
@@ -406,7 +406,7 @@ DETAIL = {
             ("", "Confidence and work", "Self-esteem, performance pressure, and the gap between how things look and how they feel."),
         ]),
         steps=("How it works", [
-            ("Start with an assessment", "A <a href='services/initial-consultation.html'>first visit</a> to understand what you need."),
+            ("Start with an assessment", "A <a href='services/initial-assessment.html'>first visit</a> to understand what you need."),
             ("Meet regularly", "Weekly or biweekly sessions with Victoria, in person or by video."),
             ("Check in on progress", "We review your goals together along the way and adjust the plan when something isn't working."),
         ]),
@@ -426,7 +426,7 @@ DETAIL = {
             ("", "Supplements and herbs", "Evidence-informed guidance, always coordinated with your physician, because some interact with medications."),
         ]),
         steps=("How it works", [
-            ("Start with an assessment", "A <a href='services/initial-consultation.html'>first visit</a> that covers your health and daily life as well as your mood."),
+            ("Start with an assessment", "A <a href='services/initial-assessment.html'>first visit</a> that covers your health and daily life as well as your mood."),
             ("Choose a few changes", "You and Victoria pick what matters most, so it stays manageable."),
             ("Build on what works", "We keep what helps, drop what doesn't, and continue alongside talk therapy."),
         ]),

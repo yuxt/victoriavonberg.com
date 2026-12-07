@@ -38,7 +38,7 @@ MAPS = "https://www.google.com/maps/search/?api=1&query=276+5th+Ave+New+York+NY+
 ROBOTS = '<meta name="robots" content="noindex, nofollow">'
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
-       ("insurance.html", "Insurance & fees"), ("pay.html", "Pay"), ("contact.html", "Contact")]
+       ("insurance.html", "Insurance & fees"), ("pay.html", "Pay")]  # contact.html is the menu's "Request an appointment" button
 
 # One page per service: service id -> file name
 SVC_PAGE = {"assessment": "services/initial-assessment.html", "evaluation": "services/evaluations.html",

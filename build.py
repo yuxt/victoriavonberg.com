@@ -207,7 +207,7 @@ SERVICES = [
      ["Comprehensive diagnostic assessment and second opinions",
       "ADHD and adult autism evaluations",
       "Clinical emotional support animal (ESA) evaluations",
-      "Mental health leave of absence (MHLA) and disability leave evaluations",
+      "Mental health leave of absence (MHLA) evaluations, including FMLA",
       "Documentation for work or school accommodations, when clinically appropriate",
       "Written summary with diagnosis, recommendations and referrals"],
      "Adults who need a clear diagnosis, a second opinion, or clinical documentation for work, school, leave or housing."),
@@ -446,7 +446,7 @@ DETAIL = {
             ("adhd", "Adult ADHD", "For lifelong or newly noticed trouble with focus, organization or follow-through, including whether something else, such as anxiety or poor sleep, may explain it."),
             ("autism", "Adult autism", "For adults who have long wondered whether autism explains how they experience social life, routine or the senses."),
             ("esa", "Emotional support animal (ESA)", "A clinical evaluation of whether an emotional support animal is part of appropriate care for you, most often for housing."),
-            ("leave", "Mental health and disability leave", "An evaluation for a mental health leave of absence (MHLA) or disability leave, when your health is affecting your ability to work."),
+            ("leave", "Mental health leave", "An evaluation for a mental health leave of absence (MHLA), including FMLA leave, when your health is affecting your ability to work."),
             ("accommodations", "Work and school accommodations", "Documentation of how a condition affects you, and which adjustments may help, when clinically appropriate."),
         ]),
         steps=("How it works", [

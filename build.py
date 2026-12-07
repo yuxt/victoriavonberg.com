@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site builder for victoriavonberg.com — shared header/footer, main pages plus one page per service."""
-import hashlib, pathlib, re, sys
+import hashlib, html as htmllib, json, pathlib, re, sys
 
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "out")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -34,8 +34,55 @@ SMS = f"sms:{TEL}?&amp;body=Hi%2C%20please%20send%20me%20an%20Ivy%20Pay%20link.%
 FORM_URL = "https://script.google.com/macros/s/AKfycbxLcrJBXYNZfnV9-lGBj3arhqVD3fp89eLcApnTWm84isDA0j11oSiFBIVazhyZa5UkKA/exec"
 MAPS = "https://www.google.com/maps/search/?api=1&query=276+5th+Ave+New+York+NY+10001"
 
-# Preview phase: keep out of search engines. Set ROBOTS = "" when going live on victoriavonberg.com.
-ROBOTS = '<meta name="robots" content="noindex, nofollow">'
+# Open to search engines since December 2026. These pages stay out of search results:
+NOINDEX = {"pay.html", "404.html"}
+DOMAIN = "https://victoriavonberg.com"
+PAGES = []  # filled in by page(), used for sitemap.xml
+
+# Who and where, for search engines (schema.org). Keep in step with what the pages say.
+PRACTICE = {
+    "@type": "MedicalBusiness", "@id": DOMAIN + "/#practice", "name": "Victoria von Berg, LCSW",
+    "description": "Psychotherapy and mental health evaluations for adults, on Fifth Avenue in Manhattan and by telehealth across New York State.",
+    "url": DOMAIN + "/", "telephone": TEL, "email": EMAIL, "hasMap": MAPS,
+    "image": [DOMAIN + "/assets/og.jpg", DOMAIN + "/assets/office.jpg"], "logo": DOMAIN + "/assets/icon-192.png",
+    "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "New York",
+                "addressRegion": "NY", "postalCode": "10001", "addressCountry": "US"},
+    "areaServed": {"@type": "State", "name": "New York"}, "availableLanguage": ["English", "Russian"],
+    "isAcceptingNewPatients": True, "founder": {"@id": DOMAIN + "/#victoria"}}
+PERSON = {
+    "@type": "Person", "@id": DOMAIN + "/#victoria", "name": "Victoria von Berg", "honorificSuffix": "LCSW",
+    "jobTitle": "Psychotherapist", "url": DOMAIN + "/about", "image": DOMAIN + "/assets/victoria-von-berg.jpg",
+    "worksFor": {"@id": DOMAIN + "/#practice"}, "knowsLanguage": ["en", "ru"],
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Columbia University School of Social Work"},
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "license",
+                      "name": "Licensed Clinical Social Worker (LCSW), New York State"}}
+
+
+def schema(file, title, desc, service):
+    here, plain = DOMAIN + url(file), lambda t: htmllib.unescape(re.sub(r"<[^>]+>", "", t))
+    graph = [{"@type": "AboutPage" if file == "about.html" else "ContactPage" if file == "contact.html" else "WebPage",
+              "@id": here + "#page", "url": here, "name": plain(title), "description": plain(desc), "inLanguage": "en",
+              "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#practice"}},
+             {"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "Victoria von Berg, LCSW",
+              "publisher": {"@id": DOMAIN + "/#practice"}}, PRACTICE, PERSON]
+    if service:
+        graph.append({"@type": "Service", "@id": here + "#service", "name": plain(service), "description": plain(desc),
+                      "url": here, "provider": {"@id": DOMAIN + "/#practice"}, "areaServed": {"@type": "State", "name": "New York"}})
+        trail = [("Home", "/"), ("Services", "/services"), (plain(service), url(file))]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": DOMAIN + u} for i, (n, u) in enumerate(trail, 1)]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def portrait():
+    return ('<img src="assets/victoria-von-berg-1000.webp" srcset="assets/victoria-von-berg-600.webp 600w, assets/victoria-von-berg-1000.webp 1000w" '
+            'sizes="(max-width:900px) 90vw, 480px" alt="Victoria von Berg, LCSW, psychotherapist in New York City" width="1000" height="1500" fetchpriority="high">')
+
+
+def office():
+    return ('<img class="office" src="assets/office-1400.webp" srcset="assets/office-700.webp 700w, assets/office-1400.webp 1400w" '
+            'sizes="(max-width:900px) 90vw, 560px" alt="Victoria von Berg in her therapy office on Fifth Avenue, Manhattan" width="1400" height="933" loading="lazy">')
+
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
        ("insurance.html", "Insurance & fees"), ("pay.html", "Pay")]  # contact.html is the menu's "Request an appointment" button
@@ -46,7 +93,10 @@ SVC_PAGE = {"assessment": "services/initial-assessment.html", "evaluation": "ser
             "telehealth": "services/telehealth.html"}
 
 
-def page(file, title, desc, body):
+def page(file, title, desc, body, service=None):
+    if file not in NOINDEX:
+        PAGES.append(file)
+    robots = "noindex" if file in NOINDEX else "index, follow, max-image-preview:large"
     def cur(h):
         if h == file:
             return " aria-current=page"
@@ -59,16 +109,23 @@ def page(file, title, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{ROBOTS}
+<meta name="robots" content="{robots}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Victoria von Berg, LCSW">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://victoriavonberg.com/assets/og.jpg">
 <meta property="og:url" content="https://victoriavonberg.com{url(file)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://victoriavonberg.com{url(file)}">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{schema(file, title, desc, service)}</script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -123,7 +180,8 @@ def page(file, title, desc, body):
         if not CLEAN:
             return attr + up + path
         return attr + (url(path) if path.endswith(".html") else "/" + path)
-    html = re.sub(r"""((?:href|src)=["'])((?:[\w-]+/)*[\w-]+\.(?:html|css|js|jpg))(?=["'#])""", local, html)
+    html = re.sub(r"""((?:href|src)=["'])((?:[\w-]+/)*[\w-]+\.(?:html|css|js|jpg|webp|png|svg))(?=["'#])""", local, html)
+    html = re.sub(r"(?<=[\"\s])assets/(?=[\w-]+\.webp \d+w)", "/assets/" if CLEAN else up + "assets/", html)
     html = html.replace('style.css"', f'style.css?v={VERSION}"').replace('main.js"', f'main.js?v={VERSION}"')
     (OUT / file).parent.mkdir(parents=True, exist_ok=True)
     (OUT / file).write_text(html)
@@ -203,7 +261,7 @@ home = f"""
     <p class="lede">One clinician who knows your story. Victoria von Berg, LCSW, brings assessment, psychotherapy, and referrals together so you do not have to start over at every step.</p>
     <p class="actions"><a class="btn" href="contact.html">Request an appointment</a><a class="link" href="about.html">Meet Victoria</a></p>
   </div>
-  <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Portrait of Victoria von Berg" width="1000" height="1500"></figure>
+  <figure class="portrait">{portrait()}</figure>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -264,7 +322,7 @@ home = f"""
     <p class="actions"><a class="btn" href="pay.html">Make a payment</a><a class="link" href="insurance.html">Insurance &amp; fees</a></p>
   </div>
   <div class="visit">
-    <img class="office" src="assets/office.jpg" alt="Victoria von Berg in her Fifth Avenue office" width="1400" height="933">
+    {office()}
     <h2>Visit the office</h2>
     <p class="addr">{ADDR1}<br>{ADDR2}</p>
     <p>On Fifth Avenue between the Flatiron District and NoMad, near the 28th Street R/W and 6 trains.</p>
@@ -273,8 +331,8 @@ home = f"""
 </div></section>
 {cta()}
 """
-page("index.html", "Victoria von Berg · Mental Health Care in New York",
-     "Victoria von Berg, LCSW, offers psychotherapy, comprehensive mental health evaluations and coordinated care in Manhattan and by telehealth across New York State.",
+page("index.html", "Psychotherapist in NYC | Victoria von Berg, LCSW",
+     "Therapy and mental health evaluations for adults with Victoria von Berg, LCSW. See her on Fifth Avenue in Manhattan or by video anywhere in New York State.",
      home)
 
 # ---------------- ABOUT ----------------
@@ -286,7 +344,7 @@ about = f"""
     <p class="role big">Founder &amp; CEO · LCSW · Psychotherapist</p>
     <p class="lede">Victoria is a New York State Licensed Clinical Social Worker (LCSW), a psychotherapist trained at Columbia University in New York City, and the founder of a boutique mental health practice on Fifth Avenue. She sees adults in person in Manhattan and by telehealth across New York State.</p>
   </div>
-  <figure class="portrait"><img src="assets/victoria-von-berg.jpg" alt="Portrait of Victoria von Berg" width="1000" height="1500"></figure>
+  <figure class="portrait">{portrait()}</figure>
 </div></section>
 
 <section class="band"><div class="wrap prose">
@@ -315,8 +373,8 @@ about = f"""
 </div></section>
 {cta("Request a first appointment", f"Call {PHONE} or send a short inquiry. Victoria sees clients in person on Fifth Avenue and by telehealth across New York State.")}
 """
-page("about.html", "About Victoria von Berg, LCSW · Psychotherapist, NYC",
-     "Victoria von Berg, LCSW, is a New York psychotherapist trained at Columbia University.", about)
+page("about.html", "About Victoria von Berg, LCSW | Manhattan Psychotherapist",
+     "Meet Victoria von Berg, LCSW, a Columbia University-trained psychotherapist who sees adults in Manhattan and online, in English and Russian.", about)
 
 # ---------------- SERVICES ----------------
 blocks = ""
@@ -350,8 +408,8 @@ services = f"""
 </div></section>
 {cta()}
 """
-page("services.html", "Services · Victoria von Berg Mental Health Care",
-     "Initial clinical assessment, psychotherapy, holistic integrative therapy, and comprehensive evaluations including ADHD, adult autism, ESA, MHLA and disability leave, in New York.", services)
+page("services.html", "Therapy & Evaluations in Manhattan | Victoria von Berg, LCSW",
+     "Individual therapy, ADHD and adult autism evaluations, second opinions, integrative therapy and telehealth for adults in New York.", services)
 if CLEAN:  # so /services/ (with a slash) also opens, now that there is a services/ folder
     (OUT / "services").mkdir(exist_ok=True)
     (OUT / "services" / "index.html").write_text((OUT / "services.html").read_text())
@@ -360,8 +418,8 @@ if CLEAN:  # so /services/ (with a slash) also opens, now that there is a servic
 # detail = (section heading, intro, [(anchor, heading, text), ...])
 DETAIL = {
     "assessment": dict(
-        title="Initial Clinical Assessment",
-        desc="Your first visit with Victoria von Berg, LCSW: a clinical assessment, in person on Fifth Avenue or by video in New York State.",
+        title="Mental Health Assessment in NYC | Victoria von Berg, LCSW",
+        desc="Not sure where to start? Your first visit is a clinical assessment with Victoria von Berg, LCSW, in Manhattan or by video, with a clear plan of care.",
         detail=("What we talk about", "The first visit is a conversation, at your pace. You decide how much to share.", [
             ("", "What brings you in", "What has been happening, how long it has been going on, and how it affects your days."),
             ("", "Your history", "Your health, your family and relationships, and any care you have had before, including what helped and what didn't."),
@@ -380,8 +438,8 @@ DETAIL = {
             ("Will I get a diagnosis at the first visit?", "It depends on what brings you in. If the question needs a closer look, Victoria may recommend a <a href='services/evaluations.html'>comprehensive evaluation</a>."),
         ]),
     "evaluation": dict(
-        title="Comprehensive Evaluations &amp; Diagnosis",
-        desc="Comprehensive diagnostic evaluations for adults in New York: ADHD, adult autism, second opinions, ESA, mental health leave and accommodations.",
+        title="Adult Mental Health Evaluations NYC | Victoria von Berg, LCSW",
+        desc="Adult ADHD and autism evaluations, diagnostic assessments, second opinions and workplace accommodations in Manhattan, with Victoria von Berg, LCSW.",
         detail=("Types of evaluations", "Not sure which one you need? Tell us what you need it for, and we'll help you choose.", [
             ("diagnostic", "Diagnostic assessment", "A full look at your symptoms, history and daily life, to understand what is going on and what may help."),
             ("second-opinion", "Second opinions", "A fresh review when a diagnosis doesn't seem to fit, or treatment hasn't helped the way you hoped."),
@@ -403,8 +461,8 @@ DETAIL = {
             ("Does insurance cover evaluations?", "It depends on your plan. Send us the plan name and we'll check your benefits before your first visit."),
         ]),
     "therapy": dict(
-        title="Individual Psychotherapy",
-        desc="One-to-one psychotherapy for adults with Victoria von Berg, in person on Fifth Avenue or by video across New York State.",
+        title="Individual Therapy in Manhattan | Victoria von Berg, LCSW",
+        desc="One-to-one therapy for anxiety, depression, stress, relationships and life changes, with Victoria von Berg, LCSW, on Fifth Avenue or by video.",
         detail=("What therapy can help with", "People come for many reasons. These are some of the most common.", [
             ("", "Anxiety, mood and stress", "Practical tools for worry, low mood and burnout, and time to understand what keeps them going."),
             ("", "Relationships", "Patterns that repeat, conflict that doesn't resolve, or feeling unheard by the people close to you."),
@@ -423,8 +481,8 @@ DETAIL = {
             ("What if medication might help?", "Victoria refers you to trusted psychiatric providers and, with your consent, works alongside them and your physician."),
         ]),
     "integrative": dict(
-        title="Holistic Integrative Therapy",
-        desc="Whole-person psychotherapy with Victoria von Berg: talk therapy together with sleep, nutrition, movement and mind-body practices.",
+        title="Holistic & Integrative Therapy NYC | Victoria von Berg, LCSW",
+        desc="Whole-person therapy in Manhattan: talk therapy together with sleep, nutrition, movement and mind-body practices. Victoria von Berg, LCSW.",
         detail=("What we look at", "Mood and resilience depend on more than thoughts. Alongside talk therapy, we look at the foundations.", [
             ("", "Sleep and rest", "How you sleep, what gets in the way, and habits that may help."),
             ("", "Nutrition and movement", "How eating and activity affect your energy and mood, with changes that fit your life."),
@@ -443,8 +501,8 @@ DETAIL = {
         ],
         note="Guidance on supplements, herbs and lifestyle is part of an integrative psychotherapy approach and is coordinated with your physician. It does not replace medical care."),
     "telehealth": dict(
-        title="Telehealth Therapy",
-        desc="Secure video therapy with Victoria von Berg for adults anywhere in New York State.",
+        title="Online Therapy in New York State | Victoria von Berg, LCSW",
+        desc="Secure video therapy for adults anywhere in New York State with Victoria von Berg, LCSW. Combine it with visits to her Manhattan office.",
         detail=("What you'll need", "Video sessions are simple to set up.", [
             ("", "To be in New York State", "You need to be in the state at the time of each session, because that is where Victoria is licensed."),
             ("", "A private space", "Somewhere you can talk freely. A closed door and headphones help."),
@@ -499,7 +557,7 @@ for sid, name, lead, bullets, who in SERVICES:
 </div></section>
 {cta()}
 """
-    page(SVC_PAGE[sid], f"{d['title']} · Victoria von Berg", d["desc"], body)
+    page(SVC_PAGE[sid], d["title"], d["desc"], body, service=name)
 
 # ---------------- INSURANCE ----------------
 FAQ = [
@@ -534,8 +592,8 @@ insurance = f"""
 </div></section>
 {cta("Questions about coverage?", "Send your plan name with your inquiry and we'll check your benefits for you.")}
 """
-page("insurance.html", "Insurance & Fees · Victoria von Berg Mental Health Care",
-     "Insurance, out-of-network superbills, FSA and HSA, and frequently asked questions.", insurance)
+page("insurance.html", "Therapy Insurance & Fees | Victoria von Berg, LCSW",
+     "How insurance, out-of-network superbills, FSA and HSA cards and self-pay work at Victoria von Berg's Manhattan therapy practice.", insurance)
 
 # ---------------- PAY ----------------
 pay = f"""
@@ -560,7 +618,7 @@ pay = f"""
   <p class="note">For your privacy, please don't text us card numbers or health details.</p>
 </div></section>
 """
-page("pay.html", "Make a Payment · Victoria von Berg Mental Health Care",
+page("pay.html", "Make a Payment | Victoria von Berg, LCSW",
      "Pay by credit, debit, FSA or HSA card with Ivy Pay.", pay)
 
 # ---------------- CONTACT ----------------
@@ -588,7 +646,7 @@ contact = f"""
     <p class="status" role="status" aria-live="polite"></p>
   </form>
   <aside>
-    <img class="office" src="assets/office.jpg" alt="Victoria von Berg in her Fifth Avenue office" width="1400" height="933">
+    {office()}
     <h2>Office</h2>
     <p class="addr">{ADDR1}<br>{ADDR2}</p>
     <p><a class="link" href="{MAPS}" rel="noopener">Get directions</a></p>
@@ -600,8 +658,21 @@ contact = f"""
   </aside>
 </div></section>
 """
-page("contact.html", "Contact · Victoria von Berg Mental Health Care",
-     "Request an appointment with Victoria von Berg, LCSW, a psychotherapist on Fifth Avenue in New York City.", contact)
+page("contact.html", "Book a Therapy Appointment in NYC | Victoria von Berg, LCSW",
+     "Request a therapy appointment with Victoria von Berg, LCSW, at 276 Fifth Avenue near 28th Street or by video. We reply within one business day.", contact)
+
+# Shown for addresses that don't exist
+page("404.html", "Page not found | Victoria von Berg, LCSW", "This page doesn't exist.", """
+<section class="band intro"><div class="wrap narrow">
+  <h1>We can't find that page</h1>
+  <p class="lede">It may have moved. These should help:</p>
+  <p class="actions"><a class="btn" href="services.html">See all services</a><a class="link" href="index.html">Home page</a><a class="link" href="contact.html">Request an appointment</a></p>
+</div></section>
+""")
+
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                 + "".join(f"  <url><loc>{DOMAIN}{url(f)}</loc></url>\n" for f in PAGES) + "</urlset>\n")
 
 (OUT / "main.js").write_text(f"""{{
 // Old links such as /services.html still open; show the clean address instead.
